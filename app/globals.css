@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-nimb-red: #CE0000;
+  --color-nimb-red-dark: #AB0D0D;
+  --color-nimb-primary: #A00000;
+  --color-ink-black: #000000;
+  --color-ink-muted: #595959;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F7F7F7;
+  --color-surface-mid: #F0F0F0;
+  --color-surface-high: #E5E5E5;
+  --color-outline: #D4D4D4;
+  --color-outline-variant: #E5E5E5;
+  --font-sans: var(--font-atkinson), "Atkinson Hyperlegible", Arial, sans-serif;
+  --font-display: var(--font-atkinson), "Atkinson Hyperlegible", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: var(--font-atkinson), "Atkinson Hyperlegible", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.nimb-display-hero {
+  font-size: clamp(4.75rem, 17.5vw, 13.75rem);
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+.nimb-display-xl {
+  font-size: clamp(2.5rem, 8.2vw, 7.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+
+.nimb-display-lg {
+  font-size: clamp(2.125rem, 6.2vw, 5.75rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.nimb-headline-lg {
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.nimb-headline-md {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}

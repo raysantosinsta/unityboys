@@ -1,0 +1,6 @@
+{
+  "name": "NIMB",
+  "description": "Designed for the Conscious Collective — editorial lookbook, journal, creative collaborations, careers, and studio inquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

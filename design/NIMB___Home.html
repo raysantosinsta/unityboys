@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIMB — Designed for the Conscious Collective</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1378de26f3ab9fc5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nimb-red': '#CE0000',
+        'nimb-red-dark': '#AB0D0D',
+        'ink-black': '#000000',
+        'ink-muted': '#595959',
+        'light-primary': '#A00000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CE0000',
+        'light-on-primary-container': '#FFDCD7',
+        'light-secondary': '#000000',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#000000',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F7',
+        'light-surface-container': '#F0F0F0',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface': '#000000',
+        'light-on-surface-variant': '#595959',
+        'light-outline': '#D4D4D4',
+        'light-outline-variant': '#E5E5E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFB4A8',
+        'dark-on-primary': '#690000',
+        'dark-primary-container': '#CE0000',
+        'dark-on-primary-container': '#FFDCD7',
+        'dark-secondary': '#FFFFFF',
+        'dark-on-secondary': '#000000',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#121212',
+        'dark-surface-container-lowest': '#0A0A0A',
+        'dark-surface-container-low': '#1C1C1C',
+        'dark-surface-container': '#242424',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#B3B3B3',
+        'dark-outline': '#3D3D3D',
+        'dark-outline-variant': '#2A2A2A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'DEFAULT': '0px',
+        'none': '0px',
+        'sm': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '120px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'headline': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['220px', { lineHeight: '180px', letterSpacing: '-12px', fontWeight: '700' }],
+        'display-hero-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl': ['128px', { lineHeight: '108px', letterSpacing: '-7px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg': ['96px', { lineHeight: '80px', letterSpacing: '-5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg': ['48px', { lineHeight: '46px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '32px', letterSpacing: '-0.64px', fontWeight: '400' }],
+        'title-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'image-hover': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex flex-col">
+
+    <!-- Top Brand Hairline -->
+    <div class="w-full h-1 bg-nimb-red"></div>
+
+    <!-- Navigation Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface sticky top-0 z-40">
+      <nav aria-label="Primary" class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-md grid grid-cols-5 items-center">
+        <a href="#about" class="font-label text-label-md text-light-on-surface uppercase tracking-wider hover:text-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">About</span>
+        </a>
+        <a href="#lookbook" class="font-label text-label-md text-light-on-surface uppercase tracking-wider hover:text-light-primary transition-colors duration-state-change text-center">
+          <span data-design-text-token="label-md">Lookbook</span>
+        </a>
+        <a href="#top" class="font-display text-headline-md text-nimb-red uppercase tracking-tighter text-center">
+          <span data-design-text-token="headline-md">NIMB</span>
+        </a>
+        <a href="#journal" class="font-label text-label-md text-light-on-surface uppercase tracking-wider hover:text-light-primary transition-colors duration-state-change text-center">
+          <span data-design-text-token="label-md">Journal</span>
+        </a>
+        <a href="#careers" class="font-label text-label-md text-light-on-surface uppercase tracking-wider hover:text-light-primary transition-colors duration-state-change text-right">
+          <span data-design-text-token="label-md">Careers</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Hero Section -->
+      <section class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin pt-section-md pb-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-nimb-red border border-nimb-red px-gutter-md py-gutter-xs uppercase tracking-widest">
+          Fashionable Clothing
+        </span>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-hero" class="font-display text-display-hero-mobile md:text-display-hero text-nimb-red uppercase select-none">
+          NIMB
+        </h1>
+
+        <div class="relative w-full overflow-hidden bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeaf2NgLQW-rMahtssxpi5YKfUskjlQLUJLr_jifs8RNC-8L6jEExDv4KyA3BCYvMFvOXjOA8kw0S6z0mn-FeI72NNTCQNZu0gaJSVws3U9vQb8ZKNraG7kC1aAIf5Vb4u9HuQlWWkAb5BKwHBdyLalG359HlAiodeEpkDiDd1nqGTTWf9QbOGktXXGrL7t5NFO7tXQf2ZBmnu8pRyxzcSS1lNhOkW86cpC4baVYPTiCSQbRXS0kpUu-PfeQ" alt="Models in clothing standing in a desert landscape." class="w-full h-96 md:h-[560px] object-cover" data-stitch-original-src="3f9807c75c2402f8===../../images/hero_desert_models.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-black/80 via-ink-black/20 to-transparent flex items-end justify-center p-gutter-xl">
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary text-balance">
+              Designed for the Conscious Collective
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About NIMB Section -->
+      <section id="about" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md flex flex-col gap-gutter-xl border-t border-light-outline-variant">
+        <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-nimb-red uppercase">
+          About Nimb
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-nimb-red uppercase tracking-wider">Purpose</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                We focus on creating high-quality, timeless pieces with ethical production practices, ensuring style with integrity.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-nimb-red uppercase tracking-wider">Statement</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                We blend modern design with sustainability to offer fashion that enhances self-expression.
+              </p>
+            </div>
+            <div class="md:col-span-2 pt-gutter-md">
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrrgKtyt4g6B7Qz5g81MXQdkvpy6EdRMug99mbAon4H-Ol_IQGhmEVsUcL0I02T1NAUjKGP7Pm6xsP904b3haUphfLhrzCHMu0ROMJx10YuGy3jyVqvnCmVfx0ze1f7wc0jBmUaTQ3kgwbLTRZJha25WlcGz-Fsd0hY_Ec11_lOqWvzh8Ktwc_WquULRHkGWe3MZAe-q71SbsAoyTBgXSekymiUPhuXlbdIXeEu2vJdGHqZd0qJZLxVloBbHw" alt="Man hugging a woman in minimalist outerwear" class="w-full h-96 object-cover" data-stitch-original-src="58a95761b2bbd159===../../images/about_couple_embrace.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Lookbook Section -->
+      <section id="lookbook" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md flex flex-col gap-gutter-xl border-t border-light-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-nimb-red uppercase">
+              Look Book
+            </h2>
+            <h3 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-nimb-red uppercase">
+              By Nimb
+            </h3>
+          </div>
+          <a href="#journal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change ease-state-change hover:opacity-80 self-start md:self-end">
+            <span data-design-text-token="label-lg">Learn More</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="md:col-span-7 overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbh7GQJUfv2aueq605eyX2EuqEiQiWT0B3Z6oi80cTauWPfCxZKJLbjaI7Kc9Rz18mM0AgPLsjOzYIg-Jx90dZiEjoECalbdnkVZOLzxmPDzawhnQnYCERrrBO_VpKgZQZtjLeNTwvxvKJY8ivkwSmi15HFEjribjyWV9hivEXLnIoCHvRj7egBHzD56RgorYIwa5rikIH569QQhYqHUIpgYmdwNoKTyr-sxcrPnJsE0mebzhHxW_F1GmD-Gk" alt="Three people standing in a field" class="w-full h-80 md:h-96 object-cover transition-transform duration-image-hover ease-image-hover hover:scale-105" data-stitch-original-src="6e580d1f1bad9c9c===../../images/lookbook_field_trio.jpg">
+          </div>
+          <div class="md:col-span-5 overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU_EOaQ38rov1xiKRUMFOXQcKd2InBErIcV2eNt_LSBKNkjUkepDj17re2C2YZ8ltz8Lygd-foPAQ1NelVWQ5n7SgGZdZZaP7KGYMBl8HVEFXAqj1tyZmcc73oe5KjWU0ldV6DpQBTp5SOEXtcII2bOtXFeMLj0FgMn5lMAAR4WjodYxM_4GGJ2yU2iAgMnECnVd6gF9AKDem9xw1R_hNZUTU37REEnTQelUy1H7sGIzdtNofatf_1XYr2aV55Ag" alt="People wearing white clothing" class="w-full h-80 md:h-96 object-cover transition-transform duration-image-hover ease-image-hover hover:scale-105" data-stitch-original-src="dc4001cd4df9bfaa===../../images/lookbook_white_apparel.jpg">
+          </div>
+          <div class="md:col-span-5 overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHGvvJE9TtIVN-30VBr9h7thIHYLx-huq3-RjZOs6R6aMPPzQ0_QtVUq9imUFJSarrauNWoWdCY2Vi0zol39CRiY3ahwTIAF_gfSKy28cgFulyZmeskaWXUKvxYxI0o1h6TkW-Lw8iuNkCjrtSmHnvAG2xn9hiUOoYikktNomCVbebhVBqKHidqahVFsHDSdkzXzGfbsaZzgCRD3RmAdxo1PSeryqRPryB1_mAmbUWLFkKo4o-6xA0zoRNpWxqZMDSNoQ9" alt="Woman dressed in tailored black attire" class="w-full h-80 md:h-96 object-cover transition-transform duration-image-hover ease-image-hover hover:scale-105" data-stitch-original-src="64ba2e5748bbc725===../../images/lookbook_business_editorial.jpg">
+          </div>
+          <div class="md:col-span-7 overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsGCerTZGGap4p5r-EiFyGcxCesgBubUuJ9n3L_E4OjcXUPAuDsJvGevbnK0HG8INcekETdJSAlT9AKQeCQl0k8UXEV3nORM0_wZ0rq2qq9Kvg58Wdk452PJgFubV_b33WU3weC44BO1rhNPVYM729nA2wU-HHLKHl8xl00hHfMAyq4CDIk743gH4DWJ8Oj5mCauzla6GH1KIFue8-7bdXzUWw_yC28scnv1QPLltAbLQ1Hv3cFWhzSWcmsGVlVyM" alt="Female skateboarders sitting on the ground" class="w-full h-80 md:h-96 object-cover transition-transform duration-image-hover ease-image-hover hover:scale-105" data-stitch-original-src="3df20b372e3dfe42===../../images/lookbook_skateboarders.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore Journal Section -->
+      <section id="journal" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md flex flex-col gap-gutter-xl border-t border-light-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-nimb-red uppercase">
+            Explore Journal
+          </h2>
+          <a href="#collabs" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change ease-state-change hover:opacity-80 self-start md:self-end">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_forward</span>
+            <span data-design-text-token="label-lg">Browse All</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Journal Card 1 -->
+          <a href="#journal-movement" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface rounded-none flex flex-col gap-gutter-md h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div class="w-full h-80 overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5CJteBCbjhHBwdnQxaEDJ4fy2nuF4ghroDgje5wlqf_sL2BSSSE1PSFKCMh97OP0M1D1cbhBRzaFck51psdmtS6LXUtfSmh3d7n6EXD0PTRAH_NeKLcgcVftAzX7wkyOf3IEzVpx_Hf7Wzj0FW-AkUYo0JAzhp6Mhytx-UtBrffy8HY5_0TolOSXNA4HOL4JC5C08M6C5yfWGHXgj8RS6qjGdOklzGvqRtulL1xvdBSg08xwG5XLSoXQ" alt="Three people walking through the desert" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="055428c311edc410===../../images/journal_movement.jpg">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tabular-nums">Sep 21, 2024</p>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase group-hover:text-light-primary transition-colors duration-state-change">
+                A Movement, Not a Trend
+              </h3>
+            </header>
+          </a>
+
+          <!-- Journal Card 2 -->
+          <a href="#journal-minimalist" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface rounded-none flex flex-col gap-gutter-md h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <div class="w-full h-80 overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP1pMluEklEp3eG-eTvLhLxWQcR-fr6aWxvhqp_7gj5bhw7Q-fQPKDXP7y8IvY-DItxQPHY2I2VTPOxsm9a6yxLqMOiRFKbSyUtgl5Fy2x213Sx1x_6c1NZDkMGgUVQke7KqLyiTLIe3TIC4t5d-21hK7M_o6uvk5d8AAeH6FLobEnQPbO51POlMbJdRUkIDYRxdvKZ4Jz_oE_Mb-BCrQ1YJtKuUcLXUBdX0J-u-10D1A4lqVge6lUWmDt" alt="Minimalist Wardrobe curated rack" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="0e0d9771a50559c4===../../images/journal_minimalist.jpg">
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tabular-nums">Sep 15, 2024</p>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase group-hover:text-light-primary transition-colors duration-state-change">
+                Minimalist Wardrobe
+              </h3>
+            </header>
+          </a>
+        </div>
+      </section>
+
+      <!-- Creative Collabs Section -->
+      <section id="collabs" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md flex flex-col gap-gutter-xl border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md max-w-3xl">
+          <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-nimb-red uppercase">
+            Creative Collabs
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Explore our collaborations where style and craftsmanship unite to create something unique.
+          </p>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant">
+          <!-- Collab 1: Fashioble -->
+          <article class="py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <blockquote data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase text-balance">
+                “NIMB’s commitment to sustainability and quality made this collaboration exceptional.”
+              </blockquote>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface-variant uppercase">
+                Fashioble
+              </span>
+            </div>
+            <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">09</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Collections</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">15K</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Pre-Orders</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">24</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Exclusive Items</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Collab 2: Liam Co. -->
+          <article class="py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <blockquote data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase text-balance">
+                “Working with NIMB was inspiring. Their blend of style and purpose is unmatched.”
+              </blockquote>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface-variant uppercase">
+                Liam Co.
+              </span>
+            </div>
+            <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">04</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Collections</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">10K</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Pre-Orders</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red tabular-nums">13</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Exclusive Items</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Collab 3: Prism + Editorial Visual -->
+          <article class="py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <blockquote data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase text-balance">
+                “NIMB’s innovative approach brought our vision to life with elegance and impact.”
+              </blockquote>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface-variant uppercase">
+                Prism
+              </span>
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red font-bold tabular-nums">16</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Collections</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red font-bold tabular-nums">63K</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Pre-Orders</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-nimb-red font-bold tabular-nums">51</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Exclusive</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrASyv7AYIggaem1mpVN3PFdcQwBh6BvwGbD3HRHLyivHTTS_SWSNHRztbUEKyT8vWRP5MClxhc67-9LeCqhDg5S9xtNEThQcwroYz6WLGmSAOT774jkywZ4KFE-ur9QPOHv2tT2GgtZKa3w1g9qaphtn5lDk5ZvT2GO06lTRwg1rdJ73qcRzprRJaJKyYvSqyXHDEVMP3ZP2QNvgeW2AgJv6ecoekyRw3U6URExJKbZ_i2MWNYHSU8aJYQ0" alt="Girl with a basketball in minimalist sportswear" class="w-full h-96 object-cover" data-stitch-original-src="883b857f84fbfcce===../../images/collab_basketball.jpg">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Dual Feature Callouts: About Us & Careers -->
+      <section id="careers" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md grid grid-cols-1 md:grid-cols-2 gap-gutter-xl border-t border-light-outline-variant items-stretch">
+        <!-- About Us Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden bg-light-surface-container-low flex flex-col justify-end min-h-[420px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLSM0wujt40pAfxLuKTb1QrA-aY409qd4HEF5FdJ7pPMyCi893RZ_PfkjGyvYKTDWEXEZXX3hC0s_foVDC9YOewFMgbc3PFwDTvG8aEvUAVTbhekAe98Rkp-Dnry9y7vOT1TZu9jj-45VIaWgy2rbndBWbtVbG5RHM9zNyQGEPgPuXy-dpXxU63FCXQ7uj11b4iNRep3PZ7iIDIa-Lnpq0HQPaSsLfi06UbNsXA5_jnwrKa8_J0v_DF-PfSK4w" alt="A couple against a sunset background" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="4a3a7d86c4a52443===../../images/callout_sunset_couple.jpg">
+          <div class="relative z-10 bg-gradient-to-t from-ink-black/95 via-ink-black/80 to-ink-black/40 p-gutter-xl flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">About Us</span>
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary uppercase">
+              Driven by Vision
+            </h3>
+            <div>
+              <a href="#about" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-surface text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Careers Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden bg-light-surface-container-low flex flex-col justify-end min-h-[420px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdNeaKaP5DqtobpN-M6FswEyGhy7nn4R6nytm4X5cA-ZD8zE15ySuWTUn_jYre2O5YDMqHC4E28QGUoTWjEx3FAMiwTb0CaG4I35PlSZOblJ1WA0lg69Asp-a7fk9yNVumKHjPL27g_3HvWYY8o5Faoh86VDQcmY_Dtrf5v6GILcStZYgfrfiiGhmykXKXFvJkOiRi3cmStQfs9k7M3AAxZN9dVN7iqJXdXwMouzv4YmNu0Tf9JiqIRqbN5mOAYBQ" alt="Man sitting on a skateboard" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="4c8b592be16d5806===../../images/callout_skateboard_man.jpg">
+          <div class="relative z-10 bg-gradient-to-t from-ink-black/95 via-ink-black/80 to-ink-black/40 p-gutter-xl flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary uppercase tracking-wider">Careers</span>
+            <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary uppercase">
+              Lead the Next Wave
+            </h3>
+            <div>
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-surface text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Contact Section: Your Message Matters -->
+      <section id="contact" class="w-full max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md flex flex-col gap-gutter-xl border-t border-light-outline-variant">
+        <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-nimb-red uppercase">
+          Your Message Matters
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Contact Info -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-nimb-red uppercase">General Inquiry</span>
+              <a href="mailto:hello@nimb.com" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase hover:text-light-primary transition-colors">
+                hello@nimb.com
+              </a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-nimb-red uppercase">For Collaborations</span>
+              <a href="mailto:collab@nimb.com" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface uppercase hover:text-light-primary transition-colors">
+                collab@nimb.com
+              </a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-nimb-red uppercase">Customer Support</span>
+              <a href="tel:+16044406640" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tabular-nums hover:text-light-primary transition-colors">
+                +1 (604) 440-6640
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase">
+              Start the Conversation
+            </h3>
+
+            <form id="nimb-contact-form" class="flex flex-col gap-gutter-md" novalidate>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Name</span>
+                <input id="contact-name" type="text" required placeholder="Your name" class="w-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-md font-body text-body-md rounded-none focus:border-light-on-surface focus:ring-0">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Email</span>
+                <input id="contact-email" type="email" required placeholder="you@example.com" class="w-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-md font-body text-body-md rounded-none focus:border-light-on-surface focus:ring-0">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Phone</span>
+                <input id="contact-phone" type="tel" placeholder="+1 (604) 000-0000" class="w-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-md font-body text-body-md rounded-none focus:border-light-on-surface focus:ring-0">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase">Message</span>
+                <textarea id="contact-message" rows="4" required placeholder="Tell us about your project or inquiry..." class="w-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant px-gutter-md py-gutter-md font-body text-body-md rounded-none focus:border-light-on-surface focus:ring-0"></textarea>
+              </label>
+
+              <div class="flex items-center gap-gutter-md pt-gutter-sm">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider rounded-none transition-opacity duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Send a Message</span>
+                </button>
+                <p id="form-feedback" role="status" class="font-body text-body-md text-light-primary hidden">
+                  <span data-design-text-token="body-md">Message received — our studio will reply shortly.</span>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface mt-section-md">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <a href="#top" class="font-display text-headline-md text-nimb-red uppercase tracking-tighter">
+          <span data-design-text-token="headline-md">NIMB</span>
+        </a>
+        <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-gutter-lg">
+          <a href="#top" class="font-label text-label-md text-light-on-surface uppercase hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Home</span></a>
+          <a href="#about" class="font-label text-label-md text-light-on-surface uppercase hover:text-light-primary transition-colors"><span data-design-text-token="label-md">About</span></a>
+          <a href="#lookbook" class="font-label text-label-md text-light-on-surface uppercase hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Lookbook</span></a>
+          <a href="#journal" class="font-label text-label-md text-light-on-surface uppercase hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Journal</span></a>
+          <a href="#careers" class="font-label text-label-md text-light-on-surface uppercase hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Careers</span></a>
+        </nav>
+        <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase">
+          © 2026 NIMB Collective
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('nimb-contact-form');
+      const feedback = document.getElementById('form-feedback');
+      if (!form || !feedback) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        feedback.classList.remove('hidden');
+        form.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>
