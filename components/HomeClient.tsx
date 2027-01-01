@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import {
-  COLLABORATIONS,
+  COMMUNITY_PILLARS,
   LOOKBOOK_PLATES,
   STUDIO_MANIFESTO,
   type LookbookCategory,
@@ -24,15 +24,23 @@ import { Footer } from './Footer';
 import { EditorialDrawer } from './EditorialDrawer';
 import { EditorialImage } from './EditorialImage';
 
-type LookbookFilter = 'All' | LookbookCategory;
+type LookbookFilter = 'Todas' | LookbookCategory;
+
+const FILTER_OPTIONS: LookbookFilter[] = [
+  'Todas',
+  'Camisetas',
+  'Conjuntos',
+  'Polos',
+  'Linha Brasil',
+];
 
 export function HomeClient() {
   const [manifestoOpen, setManifestoOpen] = useState(false);
   const [lookbookArchiveOpen, setLookbookArchiveOpen] = useState(false);
-  const [lookbookFilter, setLookbookFilter] = useState<LookbookFilter>('All');
+  const [lookbookFilter, setLookbookFilter] = useState<LookbookFilter>('Todas');
   const [activePlateId, setActivePlateId] = useState<string | null>(null);
 
-  const [prefillSubject, setPrefillSubject] = useState('General Inquiry');
+  const [prefillSubject, setPrefillSubject] = useState('Contato Geral');
   const [prefillMessage, setPrefillMessage] = useState('');
 
   const activePlateIndex = useMemo(
@@ -61,7 +69,7 @@ export function HomeClient() {
   }, [activePlate, activePlateIndex]);
 
   const filteredPlates = useMemo(() => {
-    if (lookbookFilter === 'All') return LOOKBOOK_PLATES;
+    if (lookbookFilter === 'Todas') return LOOKBOOK_PLATES;
     return LOOKBOOK_PLATES.filter((p) => p.category === lookbookFilter);
   }, [lookbookFilter]);
 
@@ -69,6 +77,7 @@ export function HomeClient() {
     setPrefillSubject(subject);
     setPrefillMessage(message);
     setManifestoOpen(false);
+    setLookbookArchiveOpen(false);
     setActivePlateId(null);
     const el = document.getElementById('contact');
     if (el) {
@@ -89,11 +98,11 @@ export function HomeClient() {
           onOpenArchive={() => setLookbookArchiveOpen(true)}
         />
         <CollabsSection
-          collaborations={COLLABORATIONS}
-          onInquireCollab={(partner) =>
+          pillars={COMMUNITY_PILLARS}
+          onJoinCommunity={(topic) =>
             jumpToContactWithPrefill(
-              `Collaboration Inquiry — ${partner}`,
-              `Hi NIMB team, we would like to discuss a creative collaboration inspired by your ${partner} capsule.`
+              `Comunidade — ${topic}`,
+              `Olá Unity Boys! Quero saber como somar e fazer parte da marca (${topic}).`
             )
           }
         />
@@ -104,7 +113,7 @@ export function HomeClient() {
           onSubjectChange={setPrefillSubject}
           onMessageChange={setPrefillMessage}
           onClearPrefill={() => {
-            setPrefillSubject('General Inquiry');
+            setPrefillSubject('Contato Geral');
             setPrefillMessage('');
           }}
         />
@@ -113,17 +122,21 @@ export function HomeClient() {
 
       <Footer />
 
-      {/* Studio Manifesto Drawer */}
+      {/* Drawer: Nossa História */}
       <EditorialDrawer
         open={manifestoOpen}
         onClose={() => setManifestoOpen(false)}
-        eyebrow="About NIMB"
-        title="Studio Manifesto"
+        eyebrow="UNITY BOYS"
+        title="Nossa História"
         wide
       >
         <div className="flex flex-col gap-10">
           <p className="text-[20px] leading-[1.45] text-black text-pretty">
             {STUDIO_MANIFESTO.origin}
+          </p>
+
+          <p className="text-[17px] leading-[1.55] text-[#595959] text-pretty">
+            {STUDIO_MANIFESTO.gratitude}
           </p>
 
           <div className="grid grid-cols-3 gap-6 border-y border-[#E5E5E5] py-6">
@@ -165,29 +178,29 @@ export function HomeClient() {
               type="button"
               onClick={() =>
                 jumpToContactWithPrefill(
-                  'Studio Showroom Appointment',
-                  'Hello NIMB, I would like to book a private viewing at the Vancouver showroom.'
+                  'Faça parte da Unity',
+                  'Olá Unity Boys! Li a história da marca e quero fazer parte dessa caminhada.'
                 )
               }
               className="inline-flex items-center gap-2 bg-black text-white px-7 py-4 text-[14px] uppercase tracking-[0.06em] hover:bg-[#CE0000] transition-colors cursor-pointer"
             >
-              <span>Book Studio Visit</span>
+              <span>Faça parte da Unity</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </EditorialDrawer>
 
-      {/* Lookbook Lightbox Drawer */}
+      {/* Drawer: Lightbox da Peça */}
       <EditorialDrawer
         open={Boolean(activePlate)}
         onClose={() => setActivePlateId(null)}
         eyebrow={
           activePlate
-            ? `Look Book · Plate ${activePlate.plateNumber} · ${activePlate.season}`
-            : 'Look Book'
+            ? `Peça ${activePlate.plateNumber} · ${activePlate.dropLabel}`
+            : 'Nossas Peças'
         }
-        title={activePlate?.title || 'Look Book'}
+        title={activePlate?.title || 'Nossas Peças'}
         wide
       >
         {activePlate && (
@@ -197,7 +210,13 @@ export function HomeClient() {
               alt={activePlate.alt}
               sizes="(max-width: 768px) 100vw, 720px"
               className="w-full h-[360px] md:h-[440px]"
-              imgClassName="object-cover object-top"
+              imgClassName={`object-cover ${
+                activePlate.objectPosition === 'center 36%'
+                  ? 'object-[center_36%]'
+                  : activePlate.objectPosition === 'center 28%'
+                  ? 'object-[center_28%]'
+                  : 'object-[center_18%]'
+              }`}
               fallbackLabel={activePlate.title}
             />
 
@@ -208,35 +227,35 @@ export function HomeClient() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-[#E5E5E5] py-5 text-[14px]">
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] uppercase tracking-[0.08em] text-[#CE0000]">
-                  Composition
+                  Linha
                 </span>
-                <span className="text-black">{activePlate.composition}</span>
+                <span className="text-black">{activePlate.dropLabel}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] uppercase tracking-[0.08em] text-[#CE0000]">
-                  Fabric Weight
+                  Cor
                 </span>
-                <span className="text-black tabular-nums">{activePlate.gsm}</span>
+                <span className="text-black">{activePlate.colorway}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] uppercase tracking-[0.08em] text-[#CE0000]">
-                  Origin
+                  Caimento
                 </span>
-                <span className="text-black">{activePlate.origin}</span>
+                <span className="text-black">{activePlate.fitNote}</span>
               </div>
             </div>
 
             <div className="flex flex-col gap-3">
               <span className="text-[12px] uppercase tracking-[0.1em] text-[#595959]">
-                Featured Garments
+                Destaques da Peça
               </span>
               <ul className="flex flex-col divide-y divide-[#E5E5E5]">
-                {activePlate.pieces.map((piece, idx) => (
+                {activePlate.highlights.map((item, idx) => (
                   <li
-                    key={piece}
+                    key={item}
                     className="py-3 flex items-center justify-between gap-4 text-[15px]"
                   >
-                    <span className="text-black">{piece}</span>
+                    <span className="text-black">{item}</span>
                     <span className="text-[12px] text-[#595959] tabular-nums">
                       0{idx + 1}
                     </span>
@@ -244,7 +263,7 @@ export function HomeClient() {
                 ))}
               </ul>
               <span className="text-[12px] uppercase tracking-[0.06em] text-[#595959] pt-2">
-                {activePlate.credits}
+                {activePlate.styleNote}
               </span>
             </div>
 
@@ -263,7 +282,7 @@ export function HomeClient() {
                   className="inline-flex items-center gap-2 border border-[#E5E5E5] px-4 py-2.5 text-[13px] uppercase tracking-[0.06em] hover:border-black transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  <span>Prev</span>
+                  <span>Anterior</span>
                 </button>
                 <button
                   type="button"
@@ -276,7 +295,7 @@ export function HomeClient() {
                   }}
                   className="inline-flex items-center gap-2 border border-[#E5E5E5] px-4 py-2.5 text-[13px] uppercase tracking-[0.06em] hover:border-black transition-colors cursor-pointer"
                 >
-                  <span>Next</span>
+                  <span>Próxima</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -284,13 +303,13 @@ export function HomeClient() {
                 type="button"
                 onClick={() =>
                   jumpToContactWithPrefill(
-                    `Lookbook Inquiry — ${activePlate.title}`,
-                    `Hello NIMB, I would like availability and sizing details for Plate ${activePlate.plateNumber} (${activePlate.title}).`
+                    `Interesse na peça — ${activePlate.title}`,
+                    `Olá Unity Boys! Quero saber mais sobre disponibilidade e tamanhos da peça ${activePlate.plateNumber} (${activePlate.title}).`
                   )
                 }
                 className="inline-flex items-center gap-2 bg-black text-white px-5 py-2.5 text-[13px] uppercase tracking-[0.06em] hover:bg-[#CE0000] transition-colors cursor-pointer"
               >
-                <span>Request Look</span>
+                <span>Vista a Unity</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
@@ -298,32 +317,30 @@ export function HomeClient() {
         )}
       </EditorialDrawer>
 
-      {/* Lookbook Archive Drawer */}
+      {/* Drawer: Catálogo Completo */}
       <EditorialDrawer
         open={lookbookArchiveOpen}
         onClose={() => setLookbookArchiveOpen(false)}
-        eyebrow="Autumn / Winter 2026"
-        title="Complete Lookbook Index"
+        eyebrow="UNITY BOYS"
+        title="Catálogo de Peças"
         wide
       >
         <div className="flex flex-col gap-8">
           <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E5E5] pb-5">
-            {(['All', 'Outerwear', 'Uniforms', 'Tailoring', 'Street Study'] as LookbookFilter[]).map(
-              (cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setLookbookFilter(cat)}
-                  className={`px-4 py-2 text-[12px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap ${
-                    lookbookFilter === cat
-                      ? 'bg-[#CE0000] text-white'
-                      : 'bg-[#F7F7F7] text-black hover:bg-black hover:text-white'
-                  }`}
-                >
-                  {cat}
-                </button>
-              )
-            )}
+            {FILTER_OPTIONS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setLookbookFilter(cat)}
+                className={`px-4 py-2 text-[12px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap ${
+                  lookbookFilter === cat
+                    ? 'bg-[#CE0000] text-white'
+                    : 'bg-[#F7F7F7] text-black hover:bg-black hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
 
           <div className="flex flex-col divide-y divide-[#E5E5E5]">
@@ -339,7 +356,7 @@ export function HomeClient() {
               >
                 <div className="flex flex-col gap-1">
                   <span className="text-[12px] uppercase tracking-[0.1em] text-[#595959] tabular-nums">
-                    Plate {plate.plateNumber} · {plate.category} · {plate.gsm}
+                    Peça {plate.plateNumber} · {plate.category} · {plate.colorway}
                   </span>
                   <span className="text-[22px] uppercase text-black group-hover:text-[#CE0000] transition-colors">
                     {plate.title}

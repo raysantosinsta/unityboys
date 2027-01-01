@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     body = (await req.json()) as ContactPayload;
   } catch {
     return NextResponse.json(
-      { error: 'Invalid request payload.' },
+      { error: 'Não foi possível ler os dados enviados.' },
       { status: 400 }
     );
   }
@@ -26,31 +26,31 @@ export async function POST(req: NextRequest) {
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
   const subject =
-    typeof body.subject === 'string' ? body.subject.trim() : 'General Inquiry';
+    typeof body.subject === 'string' ? body.subject.trim() : 'Contato Geral';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   if (name.length < 2) {
     return NextResponse.json(
-      { error: 'Please enter your name.' },
+      { error: 'Por favor, informe seu nome.' },
       { status: 400 }
     );
   }
 
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
-      { error: 'Please enter a valid email address.' },
+      { error: 'Por favor, informe um e-mail válido.' },
       { status: 400 }
     );
   }
 
   if (message.length < 10) {
     return NextResponse.json(
-      { error: 'Please include a short message (at least 10 characters).' },
+      { error: 'Escreva uma mensagem curta com pelo menos 10 caracteres.' },
       { status: 400 }
     );
   }
 
-  const referenceId = `NMB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const referenceId = `UB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
   return NextResponse.json({
     ok: true,

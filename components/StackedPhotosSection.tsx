@@ -45,11 +45,10 @@ function DraggablePhotoCard({
         }}
         onDragStart={onMoved}
         onMouseDown={(e) => {
-          // Matches original Framer handler preventing native browser ghost image drag
           e.preventDefault();
         }}
         tabIndex={0}
-        aria-label={`Draggable photo: ${photo.caption}. Drag left or right to reveal photos underneath.`}
+        aria-label={`Foto interativa: ${photo.caption}. Arraste para os lados para revelar os outros registros.`}
         style={{
           touchAction: isMobile ? 'pan-y' : 'none',
         }}
@@ -83,19 +82,17 @@ export function StackedPhotosSection() {
 
   return (
     <section
-      aria-label="Interactive Stacked Studio Photographs"
+      aria-label="Galeria interativa de registros UNITY BOYS"
       className="relative w-full bg-black text-white overflow-hidden"
     >
-      {/* Top dark fade overlay matching original Framer Footer Images (height: 144px) */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-20 md:h-36 z-40 pointer-events-none bg-gradient-to-b from-black to-transparent"
       />
 
-      {/* Quiet utility row sitting above stack */}
       <div className="relative z-50 max-w-7xl mx-auto px-6 md:px-8 pt-8 flex items-center justify-between gap-4">
         <span className="text-[12px] uppercase tracking-[0.12em] text-white/60 tabular-nums">
-          Archive Stack · 03 Prints
+          Arquivo · 03 Registros
         </span>
 
         {hasMoved ? (
@@ -105,16 +102,15 @@ export function StackedPhotosSection() {
             className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.1em] text-white hover:text-[#CE0000] transition-colors duration-150 cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Reset Stack</span>
+            <span>Reorganizar pilha</span>
           </button>
         ) : (
           <span className="text-[12px] uppercase tracking-[0.1em] text-white/60 whitespace-nowrap">
-            Drag to Explore
+            Arraste para explorar
           </span>
         )}
       </div>
 
-      {/* Draggable stack stage (padding: 240px 0 on desktop matching reference) */}
       <div
         ref={stageRef}
         className="relative w-full flex items-center justify-center px-6 py-24 sm:py-36 md:py-52 lg:py-60 overflow-hidden"
@@ -135,7 +131,6 @@ export function StackedPhotosSection() {
         </div>
       </div>
 
-      {/* Bottom dark fade overlay matching original Framer Footer Images (height: 144px) */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-20 md:h-36 z-40 pointer-events-none bg-gradient-to-t from-black to-transparent"

@@ -10,20 +10,21 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: 'NIMB — Designed for the Conscious Collective',
+  title: 'UNITY BOYS — Garotos da Unidade',
   description:
-    'Designed for the Conscious Collective — editorial lookbook, journal, creative collaborations, careers, and studio inquiries.',
+    'Ninguém constrói algo grandioso sozinho. Conheça a história, as peças e a comunidade da UNITY BOYS.',
   openGraph: {
-    title: 'NIMB — Designed for the Conscious Collective',
+    title: 'UNITY BOYS — Garotos da Unidade',
     description:
-      'Designed for the Conscious Collective — editorial lookbook, journal, creative collaborations, careers, and studio inquiries.',
+      'Ninguém constrói algo grandioso sozinho. Conheça a história, as peças e a comunidade da UNITY BOYS.',
     type: 'website',
+    locale: 'pt_BR',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NIMB — Designed for the Conscious Collective',
+    title: 'UNITY BOYS — Garotos da Unidade',
     description:
-      'Designed for the Conscious Collective — editorial lookbook, journal, creative collaborations, careers, and studio inquiries.',
+      'Ninguém constrói algo grandioso sozinho. Conheça a história, as peças e a comunidade da UNITY BOYS.',
   },
 };
 
@@ -33,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={atkinson.variable}>
+    <html lang="pt-BR" className={atkinson.variable}>
       <body
         suppressHydrationWarning
         className="bg-white text-black antialiased selection:bg-[#CE0000] selection:text-white"

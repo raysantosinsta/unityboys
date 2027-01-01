@@ -1,11 +1,11 @@
 'use client';
 
 const FOOTER_LINKS = [
-  { href: '#top', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#lookbook', label: 'Lookbook' },
-  { href: '#collabs', label: 'Collabs' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#top', label: 'Início' },
+  { href: '#about', label: 'Identidade' },
+  { href: '#lookbook', label: 'Peças' },
+  { href: '#collabs', label: 'Comunidade' },
+  { href: '#contact', label: 'Contato' },
 ];
 
 export function Footer() {
@@ -14,12 +14,12 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <a
           href="#top"
-          className="text-[32px] leading-none font-bold uppercase tracking-[-0.04em] text-[#CE0000] whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
+          className="text-[24px] leading-none font-bold uppercase tracking-[-0.03em] text-[#CE0000] whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
         >
-          NIMB
+          UNITY BOYS
         </a>
         <nav
-          aria-label="Footer"
+          aria-label="Rodapé"
           className="flex flex-wrap items-center justify-center gap-6"
         >
           {FOOTER_LINKS.map((link) => (
@@ -33,7 +33,7 @@ export function Footer() {
           ))}
         </nav>
         <p className="text-[12px] uppercase tracking-[0.06em] text-[#595959] whitespace-nowrap">
-          © 2026 NIMB Collective
+          © 2026 UNITY BOYS
         </p>
       </div>
     </footer>

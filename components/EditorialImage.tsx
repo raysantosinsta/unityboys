@@ -20,7 +20,7 @@ export function EditorialImage({
   imgClassName = 'object-cover',
   priority = false,
   sizes = '(max-width: 768px) 100vw, 50vw',
-  fallbackLabel = 'NIMB Archive',
+  fallbackLabel = 'Arquivo UNITY BOYS',
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -33,7 +33,7 @@ export function EditorialImage({
       >
         <div className="flex flex-col gap-1">
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#CE0000]">
-            NIMB
+            UNITY BOYS
           </span>
           <span className="text-sm uppercase tracking-wider text-[#595959]">
             {fallbackLabel}

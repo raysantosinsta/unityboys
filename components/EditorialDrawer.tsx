@@ -78,7 +78,7 @@ export function EditorialDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close panel"
+                aria-label="Fechar painel"
                 className="inline-flex items-center justify-center w-10 h-10 border border-[#E5E5E5] text-black hover:bg-black hover:text-white hover:border-black transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />

@@ -18,10 +18,8 @@ interface HeroLayerProps {
   progress: MotionValue<number>;
 }
 
-// Smooth opacity + subtle scale choreography for each of the 5 hero layers.
-// Layer 0 starts fully visible at scroll 0 and stays underneath as layers 1..4 cross-fade above it.
 const FADE_WINDOWS: Array<[number, number]> = [
-  [0, 0], // State 1: always base
+  [0, 0], // State 1: base
   [0.16, 0.24], // State 2 enters
   [0.36, 0.44], // State 3 enters
   [0.56, 0.64], // State 4 enters
@@ -66,7 +64,6 @@ function HeroImageLayer({ state, index, progress }: HeroLayerProps) {
   );
 }
 
-// Maps scroll progress [0..1] across the 5 states for active index display & quick jump.
 function getStateIndex(p: number): number {
   if (p < 0.2) return 0;
   if (p < 0.4) return 1;
@@ -86,7 +83,6 @@ export function HeroSection() {
     offset: ['start start', 'end end'],
   });
 
-  // Gentle spring smoothing so mouse-wheel ticks glide seamlessly without jitter
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 32,
@@ -99,7 +95,7 @@ export function HeroSection() {
     setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
   });
 
-  // Synchronized NIMB typography color (matches Framer Accent #CE0000 <-> White #FFFFFF)
+  // Synchronized UNITY BOYS typography color across all 5 states
   const titleColor = useTransform(
     smoothProgress,
     [0, 0.16, 0.24, 0.56, 0.64, 0.76, 0.84, 1],
@@ -115,11 +111,22 @@ export function HeroSection() {
     ]
   );
 
-  // Synchronized NIMB scale choreography (matches Framer PcqlObVHJ scale: 0.85)
+  // Synchronized UNITY BOYS scale choreography
   const titleScale = useTransform(
     smoothProgress,
     [0, 0.16, 0.24, 0.44, 0.56, 0.64, 0.76, 0.84, 0.94, 1],
-    [1, 1, 0.85, 0.88, 0.88, 0.94, 0.94, 0.85, 0.85, 0.82]
+    [
+      HERO_STATES[0].titleScale,
+      HERO_STATES[0].titleScale,
+      HERO_STATES[1].titleScale,
+      HERO_STATES[2].titleScale,
+      HERO_STATES[2].titleScale,
+      HERO_STATES[3].titleScale,
+      HERO_STATES[3].titleScale,
+      HERO_STATES[4].titleScale,
+      HERO_STATES[4].titleScale,
+      0.84,
+    ]
   );
 
   // Synchronized badge border & text color
@@ -127,25 +134,34 @@ export function HeroSection() {
     smoothProgress,
     [0, 0.16, 0.24, 0.56, 0.64, 0.76, 0.84, 1],
     [
-      '#CE0000',
-      '#CE0000',
-      '#FFFFFF',
-      '#FFFFFF',
-      '#CE0000',
-      '#CE0000',
-      '#FFFFFF',
-      '#FFFFFF',
+      HERO_STATES[0].textColor,
+      HERO_STATES[0].textColor,
+      HERO_STATES[1].textColor,
+      HERO_STATES[2].textColor,
+      HERO_STATES[3].textColor,
+      HERO_STATES[3].textColor,
+      HERO_STATES[4].textColor,
+      HERO_STATES[4].textColor,
     ]
   );
 
-  // Bottom caption color flips cleanly on the bright sunlit concrete frame (State 4)
+  // Synchronized bottom caption color (dark on bright states 01 & 04, white on dark states 02, 03, 05)
   const captionColor = useTransform(
     smoothProgress,
-    [0, 0.56, 0.64, 0.76, 0.84, 1],
-    ['#FFFFFF', '#FFFFFF', '#141414', '#141414', '#FFFFFF', '#FFFFFF']
+    [0, 0.16, 0.24, 0.56, 0.64, 0.76, 0.84, 1],
+    [
+      HERO_STATES[0].captionColor,
+      HERO_STATES[0].captionColor,
+      HERO_STATES[1].captionColor,
+      HERO_STATES[2].captionColor,
+      HERO_STATES[3].captionColor,
+      HERO_STATES[3].captionColor,
+      HERO_STATES[4].captionColor,
+      HERO_STATES[4].captionColor,
+    ]
   );
 
-  // Subtle exit transition into About Nimb across final 8% of the hero track
+  // Subtle exit transition into Identidade section across final 10% of track
   const heroTextY = useTransform(smoothProgress, [0.9, 1], [0, -28]);
   const exitCurtainOpacity = useTransform(smoothProgress, [0.9, 1], [0, 0.92]);
 
@@ -165,12 +181,11 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="top"
-      aria-label="NIMB Editorial Hero"
+      aria-label="Apresentação UNITY BOYS"
       className="relative w-full h-[300svh] md:h-[350vh] bg-white"
     >
-      {/* Single sticky viewport frame keeping NIMB and dynamic image layers locked in sync */}
       <div className="sticky top-0 w-full h-[100svh] min-h-[580px] md:min-h-[680px] overflow-hidden">
-        {/* Background: 5 preloaded full-bleed photographs stacked z-1..z-5 */}
+        {/* Background: 5 preloaded full-bleed real Unity Boys photographs */}
         <div className="absolute inset-0 z-10 bg-[#141414]">
           {HERO_STATES.map((state, idx) => (
             <HeroImageLayer
@@ -181,7 +196,6 @@ export function HeroSection() {
             />
           ))}
 
-          {/* Gentle exit veil easing the transition into About Nimb */}
           <motion.div
             style={{ opacity: exitCurtainOpacity }}
             className="absolute inset-0 z-10 bg-gradient-to-b from-transparent via-white/35 to-white pointer-events-none"
@@ -189,7 +203,7 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Foreground: Sticky centered Fashionable Clothing badge + NIMB display wordmark */}
+        {/* Foreground: Sticky centered badge + UNITY BOYS monumental two-line lockup */}
         <motion.div
           style={{ y: heroTextY }}
           className="relative z-20 w-full h-full flex flex-col items-center justify-center px-6 md:px-10 text-center pointer-events-none"
@@ -205,19 +219,20 @@ export function HeroSection() {
               }}
               className="text-[12px] md:text-[14px] leading-none uppercase tracking-[0.14em] border border-b-2 px-3 py-1.5 whitespace-nowrap"
             >
-              Fashionable Clothing
+              Garotos da Unidade
             </motion.span>
 
             <motion.h1
               style={{ color: titleColor }}
-              className="nimb-display-hero uppercase select-none"
+              className="unity-display-hero uppercase select-none text-center"
             >
-              NIMB
+              <span className="block">UNITY</span>
+              <span className="block">BOYS</span>
             </motion.h1>
           </motion.div>
         </motion.div>
 
-        {/* Bottom Caption + subtle 5-state index / progress hairline */}
+        {/* Bottom Caption + 5-state interactive progress bar */}
         <div className="absolute inset-x-0 bottom-0 z-30 px-6 md:px-8 pb-6 md:pb-8 flex flex-col items-center gap-4">
           <motion.p
             style={{ color: captionColor }}
@@ -238,7 +253,7 @@ export function HeroSection() {
                     key={state.id}
                     type="button"
                     onClick={() => jumpToState(idx)}
-                    aria-label={`View hero state ${state.index}: ${state.label}`}
+                    aria-label={`Ver cena ${state.index}: ${state.label}`}
                     aria-current={isActive ? 'step' : undefined}
                     className={`py-1 transition-opacity duration-150 cursor-pointer border-b ${
                       isActive

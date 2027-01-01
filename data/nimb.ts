@@ -1,4 +1,4 @@
-export type LookbookCategory = 'Outerwear' | 'Uniforms' | 'Tailoring' | 'Street Study';
+export type LookbookCategory = 'Camisetas' | 'Conjuntos' | 'Polos' | 'Linha Brasil';
 
 export interface HeroState {
   id: string;
@@ -27,7 +27,7 @@ export interface LookbookPlate {
   id: string;
   plateNumber: string;
   title: string;
-  season: string;
+  dropLabel: string;
   category: LookbookCategory;
   image: string;
   alt: string;
@@ -39,170 +39,139 @@ export interface LookbookPlate {
   staggerClass?: string;
   parallaxOffset: number;
   summary: string;
-  composition: string;
-  gsm: string;
-  origin: string;
-  pieces: string[];
-  credits: string;
+  styleNote: string;
+  colorway: string;
+  fitNote: string;
+  highlights: string[];
 }
 
-export interface JournalArticle {
+export interface CommunityPillar {
   id: string;
-  issueNumber: string;
-  date: string;
-  readTime: string;
-  category: 'Culture' | 'Design' | 'Materials' | 'Studio';
-  title: string;
-  excerpt: string;
-  image?: string;
-  alt?: string;
-  posterTheme?: 'light' | 'red';
-  author: string;
-  location: string;
-  pullQuote: string;
-  body: string[];
-  featured?: boolean;
-}
-
-export interface CollabMetric {
-  value: string;
   label: string;
-}
-
-export interface Collaboration {
-  id: string;
-  partner: string;
-  year: string;
-  capsuleTitle: string;
+  period: string;
+  title: string;
   quote: string;
-  metrics: CollabMetric[];
   image?: string;
   alt?: string;
+  objectPosition?: string;
   overview: string;
-  deliverables: string[];
-  materialPartner: string;
-}
-
-export interface OpenRole {
-  id: string;
-  title: string;
-  department: string;
-  location: string;
-  type: string;
-  summary: string;
-  requirements: string[];
+  principles: string[];
+  tags: Array<{ value: string; label: string }>;
 }
 
 export const HERO_MEDIA = {
-  src: '/images/hero_desert_models_1798758971022.jpg',
-  alt: 'Three models wearing minimalist structured outerwear in a desert landscape.',
-  caption: 'Designed for the Conscious Collective',
+  src: '/assets/aistudio/4_e511fca0.jpeg',
+  alt: 'Modelo em estúdio claro usando camiseta branca com estampa gráfica da UNITY BOYS.',
+  caption: 'Ninguém constrói algo grandioso sozinho.',
 };
 
 export const HERO_STATES: HeroState[] = [
   {
     id: 'state-1',
     index: '01',
-    label: 'Desert Study',
-    src: '/images/hero_desert_models_1798758971022.jpg',
-    alt: 'Three models wearing minimalist structured outerwear standing in an expansive desert landscape.',
-    objectPosition: 'center 42%',
+    label: 'Estampa Gráfica UB',
+    src: '/assets/aistudio/4_e511fca0.jpeg',
+    alt: 'Modelo em estúdio claro agachado usando camiseta branca com estampa gráfica UB e bermuda jeans.',
+    objectPosition: 'center 36%',
     textColor: '#CE0000',
-    captionColor: '#FFFFFF',
-    scrimClass: 'bg-gradient-to-t from-black/65 via-black/10 to-white/15',
+    captionColor: '#141414',
+    scrimClass: 'bg-gradient-to-t from-white/80 via-transparent to-white/25',
     titleScale: 1,
   },
   {
     id: 'state-2',
     index: '02',
-    label: 'Concrete Menswear',
-    src: '/images/hero_state2_menswear_1798759686171.jpg',
-    alt: 'Two men wearing oversized structured black and charcoal designer wool coats in a dark concrete interior.',
-    objectPosition: 'center 28%',
+    label: 'Logo Unity Boys',
+    src: '/assets/aistudio/5_c92fc3e2.jpeg',
+    alt: 'Retrato em estúdio escuro com modelo vestindo camiseta preta com logo colorido UNITY BOYS no peito.',
+    objectPosition: 'center 16%',
     textColor: '#FFFFFF',
     captionColor: '#FFFFFF',
-    scrimClass: 'bg-gradient-to-t from-black/65 via-black/25 to-black/25',
-    titleScale: 0.85,
+    scrimClass: 'bg-gradient-to-t from-black/70 via-black/25 to-black/25',
+    titleScale: 0.88,
   },
   {
     id: 'state-3',
     index: '03',
-    label: 'Coastal Outerwear',
-    src: '/images/hero_state3_coat_1798759686761.jpg',
-    alt: 'Woman wearing a tailored matte black wool trench coat standing against a misty dark slate coastal horizon.',
-    objectPosition: 'center 24%',
+    label: 'White Season',
+    src: '/assets/aistudio/2_32a2b342.jpeg',
+    alt: 'Modelo caminhando descalço na praia à noite vestindo conjunto off-white UNITY BOYS White Season.',
+    objectPosition: 'center 28%',
     textColor: '#FFFFFF',
     captionColor: '#FFFFFF',
-    scrimClass: 'bg-gradient-to-t from-black/60 via-black/25 to-black/20',
-    titleScale: 0.88,
+    scrimClass: 'bg-gradient-to-t from-black/65 via-black/15 to-black/25',
+    titleScale: 0.9,
   },
   {
     id: 'state-4',
     index: '04',
-    label: 'Sunlit Street Study',
-    src: '/images/hero_state4_skate_1798759686105.jpg',
-    alt: 'Young woman in bone-white tee and dark wide-leg cargo trousers lying on pale concrete beside a black skateboard.',
-    objectPosition: 'center 48%',
+    label: 'Rosa Essencial',
+    src: '/assets/aistudio/7_e49e371d.jpeg',
+    alt: 'Modelo sentado em mirante à beira-mar usando camiseta rosa clara e bermuda branca sob céu aberto.',
+    objectPosition: 'center 28%',
     textColor: '#CE0000',
     captionColor: '#141414',
-    scrimClass: 'bg-gradient-to-t from-white/75 via-transparent to-white/20',
+    scrimClass: 'bg-gradient-to-t from-white/80 via-transparent to-white/25',
     titleScale: 0.94,
   },
   {
     id: 'state-5',
     index: '05',
-    label: 'In Transit',
-    src: '/images/hero_state5_airplane_1798759687350.jpg',
-    alt: 'Man wearing matte black over-ear headphones and a dark wool turtleneck beside a dim airplane window at twilight.',
-    objectPosition: 'center 35%',
+    label: 'Acid-Wash UB',
+    src: '/assets/aistudio/3_d89b2fed.jpeg',
+    alt: 'Modelo em estúdio grafite usando camiseta rosa estonada com estampa gráfica e corrente UB.',
+    objectPosition: 'center 18%',
     textColor: '#FFFFFF',
     captionColor: '#FFFFFF',
     scrimClass: 'bg-gradient-to-t from-black/75 via-black/20 to-black/30',
-    titleScale: 0.85,
+    titleScale: 0.88,
   },
 ];
 
 export const ABOUT_MEDIA = {
-  src: '/images/about_couple_embrace_1798758970057.jpg',
-  alt: 'Man hugging a woman wearing minimalist tailored wool outerwear against a concrete studio backdrop.',
+  src: '/assets/aistudio/8_23612bc5.jpeg',
+  alt: 'Modelo de óculos escuros em frente a café usando polo branca texturizada com bordado UNITY BOYS.',
 };
 
 export const STUDIO_MANIFESTO = {
   purpose:
-    'We focus on creating high-quality, timeless pieces with ethical production practices, ensuring style with integrity.',
+    'Unity Boys significa "garotos da unidade". Um nome que traduz nossa essência e representa uma identidade construída a partir de um propósito em comum.',
   statement:
-    'We blend modern design with sustainability to offer fashion that enhances self-expression.',
-  origin: 'Founded in Vancouver in 2019, NIMB operates as an independent garment studio producing small-batch editions across outerwear, tailoring, and daily uniforms.',
+    'Acreditamos que nenhuma trajetória é construída individualmente, assim como uma engrenagem. Cada pessoa tem sua importância e cada contribuição move algo maior.',
+  origin:
+    'Antes de existir uma marca, existia um sonho. Há um ano começávamos a tornar esse sonho realidade. O que nasceu como um projeto entre amigos foi ganhando forma, construindo identidade, firmando parcerias e alcançando pessoas e lugares que no início talvez nem imaginássemos.',
+  gratitude:
+    'A cada cliente, parceiro, colaborador e amigo, nossa sincera gratidão pela confiança, pelo apoio e por fazerem parte dessa trajetória. O maior valor dessa caminhada não está apenas na marca que construímos, mas nas relações que criamos. Essa conquista é nossa.',
   commitments: [
     {
       index: '01',
-      title: 'Traceable Mills',
+      title: 'Identidade Antes da Peça',
       detail:
-        'Every meter of wool, organic cotton, and recycled twill is documented from spinning mill to cutting room.',
+        'Vestir Unity Boys vai além de escolher uma camiseta: é carregar uma ideia de união, amizade e pertencimento.',
     },
     {
       index: '02',
-      title: 'Small-Batch Runs',
+      title: 'Força de Engrenagem',
       detail:
-        'Each release is capped and numbered to eliminate deadstock inventory and reduce water and dye consumption.',
+        'Ninguém cresce sozinho. Cada amigo, cliente, colaborador e parceiro faz parte do movimento que mantém a marca girando.',
     },
     {
       index: '03',
-      title: 'Lifetime Repair',
+      title: 'Construção Real',
       detail:
-        'Hardware replacement, seam reinforcement, and re-proofing are offered at no charge through our Vancouver workshop.',
+        'Nascemos há um ano a partir de um sonho compartilhado e seguimos evoluindo passo a passo, sem perder nossa essência.',
     },
     {
       index: '04',
-      title: 'Fair Atelier Wages',
+      title: 'Gratidão a Quem Caminha Junto',
       detail:
-        'Partner sewing facilities undergo annual third-party wage and safety audits with published transparency summaries.',
+        'Valorizamos acima de tudo as relações construídas no caminho e quem acredita na Unity Boys desde o começo.',
     },
   ],
   stats: [
-    { value: '100%', label: 'Traceable Fibers' },
-    { value: '04', label: 'Partner Ateliers' },
-    { value: '29', label: 'Capsule Editions' },
+    { value: '01', label: 'Ano de Caminhada' },
+    { value: '10', label: 'Registros Reais' },
+    { value: '01', label: 'Propósito em Comum' },
   ],
 };
 
@@ -210,38 +179,37 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
   {
     id: 'plate-01',
     plateNumber: '01',
-    title: 'Highland Overcoats',
-    season: 'Autumn / Winter 2026',
-    category: 'Outerwear',
-    image: '/images/lookbook_field_trio_1798758970921.jpg',
-    alt: 'Three models wearing oversized minimalist wool coats standing spaced apart in an open windswept field.',
-    objectPosition: 'center top',
+    title: 'White Season',
+    dropLabel: 'Linha White Season',
+    category: 'Conjuntos',
+    image: '/assets/aistudio/2_32a2b342.jpeg',
+    alt: 'Modelo caminhando na praia à noite com conjunto off-white UNITY BOYS White Season.',
+    objectPosition: 'center 28%',
     row: 1,
     desktopSpanClass: 'md:col-span-4',
     desktopHeightClass: 'md:h-[440px] lg:h-[560px]',
     mobileHeightClass: 'h-[300px]',
     parallaxOffset: 28,
     summary:
-      'Architectural double-faced wool silhouettes shaped for cold coastal wind without unnecessary lining weight.',
-    composition: '85% Recycled Virgin Wool / 15% Polyamide',
-    gsm: '540 GSM',
-    origin: 'Milled in Biella, Cut in Vancouver',
-    pieces: [
-      'Belted Trench Overcoat — Ivory',
-      'Dropped-Shoulder Raglan Coat — Slate',
-      'Single-Breasted Column Coat — Obsidian',
+      'Camiseta e bermuda em tom off-white com tipografia frontal UNITY BOYS White Season e brasão sutil no peito.',
+    styleNote: 'Conjunto leve com assinatura frontal',
+    colorway: 'Off-white / Grafite',
+    fitNote: 'Modelagem ampla e confortável',
+    highlights: [
+      'Camiseta com brasão central e escrita White Season',
+      'Bermuda coordenada com assinatura lateral',
+      'Visual limpo pensado para momentos dentro e fora da cidade',
     ],
-    credits: 'Photography by S. Lindholm · Styling by M. Sato',
   },
   {
     id: 'plate-02',
     plateNumber: '02',
-    title: 'Ivory Uniforms',
-    season: 'Core Edition 2026',
-    category: 'Uniforms',
-    image: '/images/lookbook_white_apparel_1798759687938.jpg',
-    alt: 'Two models wearing cohesive undyed ivory and bone-white organic heavyweight cotton separates inside a sunlit whitewashed gallery.',
-    objectPosition: 'center top',
+    title: 'Polo Texturizada',
+    dropLabel: 'Essenciais Unity',
+    category: 'Polos',
+    image: '/assets/aistudio/8_23612bc5.jpeg',
+    alt: 'Modelo usando polo branca texturizada com assinatura UNITY BOYS bordada no peito.',
+    objectPosition: 'center 18%',
     row: 1,
     desktopSpanClass: 'md:col-start-7 md:col-span-6',
     desktopHeightClass: 'md:h-[480px] lg:h-[600px]',
@@ -249,52 +217,50 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     staggerClass: 'mt-16 md:mt-36 lg:mt-44',
     parallaxOffset: -36,
     summary:
-      'Undyed heavyweight cotton separates built to age quietly across seasons. Zero optical brighteners, felled interior seams.',
-    composition: '100% Undyed Organic Combed Cotton',
-    gsm: '380 GSM',
-    origin: 'Knitted in Porto, Sewn in Vancouver',
-    pieces: [
-      'Box-Cut Work Shirt — Raw Chalk',
-      'Pleated Utility Trouser — Bone',
-      'Heavy Loopback Crew — Natural Seed',
+      'Polo branca com textura discreta e assinatura UNITY BOYS no peito. Presença limpa e atemporal para qualquer ocasião.',
+    styleNote: 'Clássico minimalista com identidade',
+    colorway: 'Branco / Preto',
+    fitNote: 'Corte alinhado com gola aberta',
+    highlights: [
+      'Trama texturizada de acabamento visual marcante',
+      'Logo UNITY BOYS discreto na altura do peito',
+      'Combina facilmente com alfaiataria leve ou jeans',
     ],
-    credits: 'Photography by K. Morita · Core Study 02',
   },
   {
     id: 'plate-03',
     plateNumber: '03',
-    title: 'Concrete Pause',
-    season: 'Capsule 04 / Motion',
-    category: 'Street Study',
-    image: '/images/hero_state4_skate_1798759686105.jpg',
-    alt: 'Young woman wearing bone-white tee and dark cargo trousers resting on sunlit concrete beside a matte black skateboard.',
-    objectPosition: 'center center',
+    title: 'Oversized Acid-Wash UB',
+    dropLabel: 'Estampas Gráficas',
+    category: 'Camisetas',
+    image: '/assets/aistudio/3_d89b2fed.jpeg',
+    alt: 'Modelo em estúdio usando camiseta oversized rosa estonada com estampa gráfica e corrente UB.',
+    objectPosition: 'center 18%',
     row: 2,
     desktopSpanClass: 'md:col-start-2 md:col-span-5',
     desktopHeightClass: 'md:h-[400px] lg:h-[480px]',
     mobileHeightClass: 'h-[260px]',
     parallaxOffset: 34,
     summary:
-      'Heavyweight jersey and articulated cargo twill engineered for unrestricted urban movement and daily abrasion resistance.',
-    composition: '62% Organic Cotton / 38% Recycled Ripstop Nylon',
-    gsm: '260 GSM',
-    origin: 'Woven in Japan, Assembled in Canada',
-    pieces: [
-      'Relaxed Heavy Tee — Bone White',
-      'Articulated Cargo Trouser — Charcoal',
-      'Canvas Deck Bag — Matte Black',
+      'Atitude streetwear com lavagem estonada em rosa e estampa central de impacto trazendo o monograma UB.',
+    styleNote: 'Estampa autoral com presença urbana',
+    colorway: 'Rosa estonado',
+    fitNote: 'Oversized de ombro caído',
+    highlights: [
+      'Efeito marmorizado único na tonalidade rosa',
+      'Ilustração frontal de destaque com corrente UB',
+      'Pensada para ser o centro da produção',
     ],
-    credits: 'Field Notes · Motion Division 04',
   },
   {
     id: 'plate-04',
     plateNumber: '04',
-    title: 'Court Division',
-    season: 'NIMB × Prism 2026',
-    category: 'Uniforms',
-    image: '/images/collab_basketball_1798758972728.jpg',
-    alt: 'Young woman holding a matte black basketball in oversized bone-white athletic fleece and black technical shorts on a concrete court.',
-    objectPosition: 'center top',
+    title: 'Estonada Grafite',
+    dropLabel: 'Essenciais Unity',
+    category: 'Camisetas',
+    image: '/assets/aistudio/6_33112fde.jpeg',
+    alt: 'Modelo caminhando junto ao mar vestindo camiseta cinza estonada e bermuda branca.',
+    objectPosition: 'center 22%',
     row: 2,
     desktopSpanClass: 'md:col-start-9 md:col-span-4',
     desktopHeightClass: 'md:h-[420px] lg:h-[520px]',
@@ -302,52 +268,50 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     staggerClass: 'mt-16 md:mt-32 lg:mt-40',
     parallaxOffset: -28,
     summary:
-      'Off-court loopback fleece paired with quick-dry technical shorts developed alongside the Prism sportswear studio.',
-    composition: '100% Organic Loopback Fleece / Recycled Poly Shell',
-    gsm: '420 GSM',
-    origin: 'Knitted in Porto, Finished in Vancouver',
-    pieces: [
-      'Oversized Court Hoodie — Bone',
-      'Technical Running Short — Obsidian',
-      'Seamless Rib Crew Sock — Chalk',
+      'Lavagem escura estonada com identidade discreta no peito. Equilíbrio direto entre streetwear e simplicidade.',
+    styleNote: 'Base versátil do guarda-roupa Unity',
+    colorway: 'Grafite estonado',
+    fitNote: 'Caimento solto para uso diário',
+    highlights: [
+      'Acabamento lavado que destaca cada dobra',
+      'Aplicação minimalista na lateral do peito',
+      'Fácil de combinar com peças claras ou escuras',
     ],
-    credits: 'Photography by D. Mercer · NIMB × Prism',
   },
   {
     id: 'plate-05',
     plateNumber: '05',
-    title: 'Architectural Tailoring',
-    season: 'Autumn / Winter 2026',
-    category: 'Tailoring',
-    image: '/images/lookbook_business_editorial_1798758971657.jpg',
-    alt: 'Woman dressed in a sharply tailored black wool blazer and wide-leg trousers standing in natural window light.',
-    objectPosition: 'center top',
+    title: 'Conjunto Camisa Script',
+    dropLabel: 'Linha White Season',
+    category: 'Conjuntos',
+    image: '/assets/aistudio/1_3d21cb45.jpeg',
+    alt: 'Modelo sorrindo em ambiente noturno usando camisa branca de botões e bermuda com script Unity Boys.',
+    objectPosition: 'center 18%',
     row: 3,
     desktopSpanClass: 'md:col-span-5',
     desktopHeightClass: 'md:h-[520px] lg:h-[700px]',
     mobileHeightClass: 'h-[360px]',
     parallaxOffset: 40,
     summary:
-      'Precision-cut single-button suiting constructed with floating horsehair canvas and crisp collarless shirting underneath.',
-    composition: '100% Responsible Merino Worsted Twill',
-    gsm: '295 GSM',
-    origin: 'Tailored in Northern Portugal',
-    pieces: [
-      'Sculpted Single-Button Blazer — Ink Black',
-      'Full-Length Wide Trouser — Ink Black',
-      'Concealed-Placket Poplin Shirt — Optic White',
+      'Camisa de manga curta abotoada em conjunto com bermuda clara trazendo a assinatura Unity Boys em script.',
+    styleNote: 'Leveza para encontros e noites de verão',
+    colorway: 'Branco / Off-white',
+    fitNote: 'Silhueta descontraída de conjunto',
+    highlights: [
+      'Gola aberta de visual leve e contemporâneo',
+      'Assinatura Unity Boys em cursiva na bermuda',
+      'Proposta limpa que valoriza o conjunto inteiro',
     ],
-    credits: 'Photography by A. Kowalski · Casting by NIMB Studio',
   },
   {
     id: 'plate-06',
     plateNumber: '06',
-    title: 'Monolith Overcoats',
-    season: 'Autumn / Winter 2026',
-    category: 'Outerwear',
-    image: '/images/hero_state2_menswear_1798759686171.jpg',
-    alt: 'Two men wearing oversized structured black and charcoal designer wool coats inside a brutalist concrete interior.',
-    objectPosition: 'center top',
+    title: 'Preta Logo Color',
+    dropLabel: 'Identidade Central',
+    category: 'Camisetas',
+    image: '/assets/aistudio/5_c92fc3e2.jpeg',
+    alt: 'Retrato de modelo usando camiseta preta com o logo colorido UNITY BOYS no peito.',
+    objectPosition: 'center 16%',
     row: 3,
     desktopSpanClass: 'md:col-start-8 md:col-span-5',
     desktopHeightClass: 'md:h-[560px] lg:h-[760px]',
@@ -355,52 +319,50 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     staggerClass: 'mt-16 md:mt-40 lg:mt-48',
     parallaxOffset: -42,
     summary:
-      'Dropped shoulders and storm-collar geometry cut from dense recycled charcoal wool for winter city layering.',
-    composition: '90% Recycled Virgin Wool / 10% Cashmere',
-    gsm: '590 GSM',
-    origin: 'Milled in Biella, Assembled in Canada',
-    pieces: [
-      'Funnel-Neck Greatcoat — Obsidian',
-      'Double-Breasted Atelier Coat — Graphite',
-      'Heavy Rib Turtleneck — Pitch',
+      'O contraste direto entre a base preta e o logo colorido UNITY BOYS no peito. Essência pura da marca em uma peça.',
+    styleNote: 'Símbolo direto da comunidade',
+    colorway: 'Preto / Logo multicor',
+    fitNote: 'Caimento estruturado de gola fechada',
+    highlights: [
+      'Logo UNITY BOYS em cores contrastantes',
+      'Base preta fácil de levar para qualquer lugar',
+      'Peça que traduz o nome da marca à primeira vista',
     ],
-    credits: 'Photography by R. Halvorsen · Studio Series 06',
   },
   {
     id: 'plate-07',
     plateNumber: '07',
-    title: 'Winter Pairing',
-    season: 'Core Edition 2026',
-    category: 'Outerwear',
-    image: '/images/about_couple_embrace_1798758970057.jpg',
-    alt: 'Man hugging a woman wearing minimalist tailored black and warm stone-grey wool outerwear against concrete.',
-    objectPosition: 'center top',
+    title: 'Regata Unity Brasil',
+    dropLabel: 'Linha Brasil',
+    category: 'Linha Brasil',
+    image: '/assets/aistudio/9_243bf8f4.jpeg',
+    alt: 'Modelo sorrindo diante de mural de grafite UNITY usando regata amarela e azul marinho.',
+    objectPosition: 'center 18%',
     row: 4,
     desktopSpanClass: 'md:col-span-6',
     desktopHeightClass: 'md:h-[420px] lg:h-[560px]',
     mobileHeightClass: 'h-[300px]',
     parallaxOffset: 24,
     summary:
-      'Unisex coat silhouettes balanced in matte black and warm stone melton wool for effortless cold-weather pairing.',
-    composition: '80% Recycled Melton Wool / 20% Organic Cotton Lining',
-    gsm: '510 GSM',
-    origin: 'Woven in Italy, Sewn in Vancouver',
-    pieces: [
-      'Straight-Cut Melton Coat — Ink Black',
-      'Relaxed Lapel Overcoat — Warm Stone',
-      'Brushed Merino Scarf — Charcoal',
+      'Regata amarela com recortes marinho, brasão UB e tipografia UNITY. Homenagem vibrante às nossas raízes e à energia da rua.',
+    styleNote: 'Energia brasileira e cultura de rua',
+    colorway: 'Amarelo / Marinho',
+    fitNote: 'Regata ampla com ombros marcados',
+    highlights: [
+      'Faixas laterais contrastantes em azul marinho',
+      'Brasão no peito acompanhado do nome UNITY',
+      'Registrada diante do mural Unity Boys',
     ],
-    credits: 'Photography by E. Lindholm · Archive Study 07',
   },
   {
     id: 'plate-08',
     plateNumber: '08',
-    title: 'Slate Tailoring',
-    season: 'Autumn / Winter 2026',
-    category: 'Tailoring',
-    image: '/images/lookbook_blue_suit_1798759687642.jpg',
-    alt: 'Man wearing a sharply tailored deep slate-blue double-breasted wool suit beside a brutalist raw concrete pillar.',
-    objectPosition: 'center top',
+    title: 'Cropped Unity Marinho',
+    dropLabel: 'Linha Brasil',
+    category: 'Linha Brasil',
+    image: '/assets/aistudio/10_75b97584.jpeg',
+    alt: 'Modelo usando camiseta cropped azul marinho com brasão UB e escrita UNITY diante de grafite UNITY BOYS.',
+    objectPosition: 'center 16%',
     row: 4,
     desktopSpanClass: 'md:col-start-9 md:col-span-4',
     desktopHeightClass: 'md:h-[500px] lg:h-[680px]',
@@ -408,253 +370,105 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     staggerClass: 'mt-16 md:mt-36 lg:mt-44',
     parallaxOffset: -36,
     summary:
-      'Double-breasted slate worsted wool tailored with a soft natural shoulder and wide cuffed trousers.',
-    composition: '100% RWS Merino Flannel',
-    gsm: '310 GSM',
-    origin: 'Tailored in Northern Portugal',
-    pieces: [
-      'Six-Button Double-Breasted Jacket — Slate Blue',
-      'Wide Cuffed Trouser — Slate Blue',
-      'Fine Gauge Mock-Neck — Obsidian',
+      'Modelagem cropped em azul marinho com o escudo UB e assinatura UNITY no centro. A marca feita para todo mundo que veste o propósito.',
+    styleNote: 'Representatividade e atitude na rua',
+    colorway: 'Azul marinho / Branco',
+    fitNote: 'Ajuste cropped de manga curta',
+    highlights: [
+      'Escudo UB com estrelas e assinatura UNITY central',
+      'Detalhes brancos discretos nos ombros',
+      'Comunidade plural que constrói a marca junta',
     ],
-    credits: 'Photography by T. Vermeer · Tailoring Study 08',
   },
   {
     id: 'plate-09',
     plateNumber: '09',
-    title: 'Horizon Crossing',
-    season: 'Closing Frame / 2026',
-    category: 'Street Study',
-    image: '/images/journal_movement_1798758971639.jpg',
-    alt: 'Three creatives walking across an open desert plain wearing relaxed monochrome earth-tone technical outerwear.',
-    objectPosition: 'center 45%',
+    title: 'Rosa Costa',
+    dropLabel: 'Essenciais Unity',
+    category: 'Camisetas',
+    image: '/assets/aistudio/7_e49e371d.jpeg',
+    alt: 'Modelo sentado em mirante costeiro usando camiseta rosa clara e bermuda branca.',
+    objectPosition: 'center 28%',
     row: 5,
     desktopSpanClass: 'md:col-span-12',
     desktopHeightClass: 'md:h-[72svh] lg:h-[84svh] md:min-h-[540px]',
     mobileHeightClass: 'h-[320px]',
     parallaxOffset: 20,
     summary:
-      'Field-tested technical shells and weatherproof utility packs closing the Autumn / Winter 2026 lookbook sequence.',
-    composition: '100% Recycled 3-Layer Ripstop Membrane',
-    gsm: '190 GSM',
-    origin: 'Developed in Vancouver, Tested in Mojave',
-    pieces: [
-      'Field Shell Parka — Moss',
-      'High-Pile Fleece Pullover — Sand',
-      'Taped Seam Anorak — Slate',
-    ],
-    credits: 'Photography by E. Vance · Closing Sequence 09',
-  },
-];
-
-export const JOURNAL_ARTICLES: JournalArticle[] = [
-  {
-    id: 'journal-movement',
-    issueNumber: '014',
-    date: 'Sep 21, 2024',
-    readTime: '6 min read',
-    category: 'Culture',
-    title: 'A Movement, Not a Trend',
-    excerpt:
-      'Why slowing down the production calendar creates sharper silhouettes, stronger communities, and clothing worth keeping for a decade.',
-    image: '/images/journal_movement_1798758971639.jpg',
-    alt: 'Three young creatives walking across a vast open desert plain in monochrome earth-tone outerwear.',
-    author: 'Elena Vance',
-    location: 'Mojave Field Study',
-    featured: true,
-    pullQuote:
-      'Permanence is the most radical statement a contemporary clothing house can make.',
-    body: [
-      'Seasonal urgency trains shoppers to see garments as disposable notes rather than structural companions. At NIMB, we began dismantling that rhythm three years ago by replacing six annual drops with two measured studio studies and an evolving core archive.',
-      'Field testing in dry desert heat and Pacific Northwest rain forced our patternmakers to prioritize breathability, seam geometry, and abrasion resistance over surface ornament. When a coat is expected to outlast trends, every topstitch earns its place.',
-      'The result is a smaller rack that works harder: pieces that layer seamlessly across climates and age with the quiet patina of honest materials.',
-    ],
-  },
-  {
-    id: 'journal-minimalist',
-    issueNumber: '013',
-    date: 'Sep 15, 2024',
-    readTime: '5 min read',
-    category: 'Design',
-    title: 'Minimalist Wardrobe',
-    excerpt:
-      'Building a twelve-piece rotation anchored in proportion, tonal discipline, and natural fiber weight rather than excess choice.',
-    posterTheme: 'light',
-    author: 'Marcus Thorne',
-    location: 'Vancouver Studio',
-    featured: true,
-    pullQuote:
-      'A disciplined wardrobe removes friction from the morning and restores clarity to how you move.',
-    body: [
-      'Minimalism is frequently mistaken for austerity. In practice, a focused twelve-piece rotation leaves more room for silhouette, drape, and tactile contrast than a crowded closet.',
-      'Start with three anchors: a weather-capable outer shell, a heavy cotton trouser with an easy straight leg, and a structured wool blazer that softens with wear. Every secondary layer should connect tonally so combinations resolve effortlessly.',
-      'Care completes the system. Airing wool overnight, cold-washing organic jersey, and repairing minor seam fatigue early keeps a core garment crisp for years longer than conventional fast cycles.',
-    ],
-  },
-  {
-    id: 'journal-mills',
-    issueNumber: '012',
-    date: 'Aug 28, 2024',
-    readTime: '7 min read',
-    category: 'Materials',
-    title: 'Notes From Northern Mills',
-    excerpt:
-      'Inside the family-run weaving houses supplying our 540 GSM double-faced recycled wool and water-saving dye baths.',
-    posterTheme: 'red',
-    author: 'Nadia Okafor',
-    location: 'Biella, Italy',
-    pullQuote:
-      'Material honesty begins long before a designer puts chalk to brown pattern paper.',
-    body: [
-      'Over four days in northern Italy, we traced our autumn coat wool from post-consumer sorting tables to the closed-loop washing basins powered by mountain meltwater.',
-      'Blending virgin fibers with carefully sorted recycled wool preserves loft and tensile strength while cutting virgin resource demand nearly in half.',
-      'Direct mill relationships let us adjust yarn twist and finishing weight by ten grams at a time—subtle calibration that defines how a collar stands in motion.',
-    ],
-  },
-  {
-    id: 'journal-space',
-    issueNumber: '011',
-    date: 'Aug 09, 2024',
-    readTime: '4 min read',
-    category: 'Studio',
-    title: 'Architecture of Quiet Spaces',
-    excerpt:
-      'How concrete, daylight, and Swiss typographic order inform both our showroom installations and garment construction.',
-    posterTheme: 'light',
-    author: 'Soren Lindholm',
-    location: 'Copenhagen',
-    pullQuote:
-      'Negative space lets fabric texture speak without competing decoration.',
-    body: [
-      'When designing our seasonal exhibition rooms, we borrow from print monograph grids: generous margins, unhurried sightlines, and zero visual clutter around the object itself.',
-      'Daylight reveals weave irregularities that artificial spotlights hide. Every garment we release is inspected beside north-facing glass before entering production.',
+      'Leveza de cor e corte limpo para encerrar a sequência de registros da Unity Boys. Vista a unidade em qualquer cenário.',
+    styleNote: 'Fechamento leve da galeria',
+    colorway: 'Rosa claro',
+    fitNote: 'Modelagem ampla e descontraída',
+    highlights: [
+      'Tonalidade suave que se destaca sob luz natural',
+      'Identidade minimalista no peito',
+      'Equilíbrio entre conforto e presença visual',
     ],
   },
 ];
 
-export const COLLABORATIONS: Collaboration[] = [
+export const COMMUNITY_PILLARS: CommunityPillar[] = [
   {
-    id: 'collab-fashioble',
-    partner: 'Fashioble',
-    year: '2024–2025',
-    capsuleTitle: 'Tactile Monoliths',
+    id: 'pillar-amigos',
+    label: 'União & Propósito',
+    period: 'Desde o primeiro dia',
+    title: 'Começou Entre Amigos',
     quote:
-      '“NIMB’s commitment to sustainability and quality made this collaboration exceptional.”',
-    metrics: [
-      { value: '09', label: 'Collections' },
-      { value: '15K', label: 'Pre-Orders' },
-      { value: '24', label: 'Exclusive Items' },
-    ],
+      '“Nenhuma trajetória é construída individualmente, assim como uma engrenagem.”',
     overview:
-      'A multi-season study combining Fashioble’s architectural footwear lasts with NIMB’s weather-sealed wool and ripstop outerwear program.',
-    deliverables: [
-      'Numbered matte-leather boot series',
-      'Matching waxed canvas field coats',
-      'Shared exhibition pop-up in Tokyo & London',
+      'A Unity Boys nasceu da vontade compartilhada de construir algo real entre amigos. Cada ideia discutida, cada escolha e cada passo dado juntos moldaram a identidade que hoje aparece nas peças e nos encontros.',
+    principles: [
+      'Respeito à contribuição de cada pessoa',
+      'Propósito acima de vaidade individual',
+      'Identidade construída com verdade',
     ],
-    materialPartner: 'Biella Wool Consortium',
+    tags: [
+      { value: '01', label: 'Sonho' },
+      { value: '01', label: 'Propósito' },
+      { value: '100%', label: 'União' },
+    ],
   },
   {
-    id: 'collab-liam',
-    partner: 'Liam Co.',
-    year: '2025',
-    capsuleTitle: 'Quiet Utility',
+    id: 'pillar-parcerias',
+    label: 'Parcerias & Construção',
+    period: 'Em movimento',
+    title: 'Crescer Junto Com Quem Soma',
     quote:
-      '“Working with NIMB was inspiring. Their blend of style and purpose is unmatched.”',
-    metrics: [
-      { value: '04', label: 'Collections' },
-      { value: '10K', label: 'Pre-Orders' },
-      { value: '13', label: 'Exclusive Items' },
-    ],
+      '“Cada parceria e cada colaborador são fundamentais para desenvolver algo maior.”',
     overview:
-      'A focused modular luggage and workwear capsule tailored for traveling designers, architects, and documentary photographers.',
-    deliverables: [
-      'Recycled ballistic nylon camera tote',
-      'Multi-pocket studio overshirt in charcoal',
-      'Lifetime hardware repair program',
+      'Ao longo desse primeiro ano, a caminhada ganhou força com pessoas e projetos que acreditaram na nossa visão. Cada colaboração abriu portas e levou a Unity Boys a lugares que no início nem imaginávamos.',
+    principles: [
+      'Troca aberta com artistas, fotógrafos e criadores',
+      'Construção de relações duradouras',
+      'Crescimento compartilhado com quem apoia',
     ],
-    materialPartner: 'Kurabo Recycled Twill Mill',
+    tags: [
+      { value: 'Collab', label: 'Aberta' },
+      { value: 'Rede', label: 'Criativa' },
+      { value: 'Juntos', label: 'Sempre' },
+    ],
   },
   {
-    id: 'collab-prism',
-    partner: 'Prism',
-    year: '2025–2026',
-    capsuleTitle: 'Concrete Court Division',
+    id: 'pillar-comunidade',
+    label: 'Clientes & Comunidade',
+    period: 'Somos Unity',
+    title: 'O Maior Valor São As Pessoas',
     quote:
-      '“NIMB’s innovative approach brought our vision to life with elegance and impact.”',
-    metrics: [
-      { value: '16', label: 'Collections' },
-      { value: '63K', label: 'Pre-Orders' },
-      { value: '51', label: 'Exclusive' },
-    ],
-    image: '/images/collab_basketball_1798758972728.jpg',
-    alt: 'Young woman holding a matte black basketball in minimalist bone-white athletic fleece and black technical shorts on a brutalist concrete court.',
+      '“Obrigado por fazerem parte da Unity Boys. Essa conquista é nossa.”',
+    image: '/assets/aistudio/10_75b97584.jpeg',
+    alt: 'Modelo usando camiseta cropped azul marinho com brasão UB e escrita UNITY em frente ao grafite da marca.',
+    objectPosition: 'center 16%',
     overview:
-      'Our largest collaborative program: technical courtwear and off-court fleece engineered in bone white, concrete grey, and matte obsidian.',
-    deliverables: [
-      '420 GSM organic court hoodies',
-      'Quick-dry recycled stretch shorts',
-      'Matte composite leather game basketball',
+      'Mais do que vestir camisetas, quem escolhe a Unity Boys ajuda a manter viva uma ideia. A cada cliente, amigo e apoiador que confia no nosso trabalho, nossa sincera gratidão por construir essa história lado a lado.',
+    principles: [
+      'Cada cliente faz parte da nossa trajetória',
+      'Presença real nas ruas e nos encontros',
+      'Comunidade feita de pertencimento e gratidão',
     ],
-    materialPartner: 'Porto Organic Knit Cooperative',
-  },
-];
-
-export const OPEN_ROLES: OpenRole[] = [
-  {
-    id: 'role-patternmaker',
-    title: 'Senior Technical Patternmaker',
-    department: 'Atelier',
-    location: 'Vancouver, BC',
-    type: 'Full-Time',
-    summary:
-      'Lead first-sample drafting and grading across heavy wool outerwear and articulated utility trousers.',
-    requirements: [
-      '6+ years drafting structured outerwear and tailoring',
-      'Experience with Clo3D or Gerber digital grading systems',
-      'Deep familiarity with natural fiber shrinkage and drape',
-    ],
-  },
-  {
-    id: 'role-materials',
-    title: 'Sustainable Materials Researcher',
-    department: 'Supply Chain',
-    location: 'Vancouver / Remote EU',
-    type: 'Full-Time',
-    summary:
-      'Evaluate recycled yarn blends, PFC-free finishes, and mill traceability certifications across partner countries.',
-    requirements: [
-      'Direct experience auditing textile mills in Europe or Japan',
-      'Working knowledge of GOTS, RWS, and GRS standards',
-      'Clear written reporting for seasonal transparency logs',
-    ],
-  },
-  {
-    id: 'role-art-director',
-    title: 'Editorial Art Director',
-    department: 'Brand Studio',
-    location: 'Vancouver / Copenhagen',
-    type: 'Full-Time',
-    summary:
-      'Direct seasonal lookbook shoots, print monographs, exhibition typography, and digital editorial storytelling.',
-    requirements: [
-      'Strong portfolio in Swiss typographic layout and fashion print',
-      'On-set production direction for still photography and film',
-      'Calm collaborative leadership across compact creative crews',
-    ],
-  },
-  {
-    id: 'role-retail',
-    title: 'Showroom & Repair Lead',
-    department: 'Operations',
-    location: 'Vancouver, BC',
-    type: 'Full-Time',
-    summary:
-      'Manage client appointments, archive previews, and intake coordination for the lifetime garment repair workshop.',
-    requirements: [
-      '3+ years in independent retail, gallery, or studio hospitality',
-      'Passion for garment care, tailoring fit, and client longevity',
-      'Organized inventory and appointment scheduling habits',
+    tags: [
+      { value: '01', label: 'Ano' },
+      { value: 'UB', label: 'Comunidade' },
+      { value: 'Nossa', label: 'Conquista' },
     ],
   },
 ];
@@ -662,29 +476,29 @@ export const OPEN_ROLES: OpenRole[] = [
 export const STACKED_FOOTER_PHOTOS: StackedPhoto[] = [
   {
     id: 'stack-1',
-    src: '/images/footer_stack_skateboard_1798760198062.jpg',
-    alt: 'Young man sitting calmly on a matte black skateboard in a raw concrete plaza.',
+    src: '/assets/aistudio/9_243bf8f4.jpeg',
+    alt: 'Modelo em frente ao mural colorido UNITY usando regata amarela e azul marinho.',
     rotate: 0,
     zIndex: 3,
-    objectPosition: 'center 30%',
-    caption: 'Skateboard Study — Front Print',
+    objectPosition: 'center 18%',
+    caption: 'Linha Brasil — Registro 01',
   },
   {
     id: 'stack-2',
-    src: '/images/footer_stack_field_1798760198999.jpg',
-    alt: 'Man standing beside a dark bay horse with a friend in a windswept coastal meadow at dusk.',
+    src: '/assets/aistudio/1_3d21cb45.jpeg',
+    alt: 'Modelo sorrindo à noite usando conjunto de camisa branca e bermuda Unity Boys.',
     rotate: -5,
     zIndex: 2,
-    objectPosition: 'center 35%',
-    caption: 'Coastal Field Study — Middle Print',
+    objectPosition: 'center 18%',
+    caption: 'White Season — Registro 02',
   },
   {
     id: 'stack-3',
-    src: '/images/footer_stack_phone_1798760199449.jpg',
-    alt: 'Man and woman in tailored black wool coats talking on a phone beside a concrete wall.',
+    src: '/assets/aistudio/10_75b97584.jpeg',
+    alt: 'Modelo em frente ao grafite UNITY BOYS usando camiseta cropped azul marinho.',
     rotate: 5,
     zIndex: 1,
-    objectPosition: 'center 25%',
-    caption: 'Concrete Wall Study — Back Print',
+    objectPosition: 'center 16%',
+    caption: 'Somos Unity — Registro 03',
   },
 ];
