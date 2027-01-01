@@ -23,6 +23,7 @@ import { StackedPhotosSection } from './StackedPhotosSection';
 import { Footer } from './Footer';
 import { EditorialDrawer } from './EditorialDrawer';
 import { EditorialImage } from './EditorialImage';
+import { FloatingSocialButtons } from './FloatingSocialButtons';
 
 type LookbookFilter = 'Todas' | LookbookCategory;
 
@@ -121,6 +122,8 @@ export function HomeClient() {
       </main>
 
       <Footer />
+
+      <FloatingSocialButtons />
 
       {/* Drawer: Nossa História */}
       <EditorialDrawer

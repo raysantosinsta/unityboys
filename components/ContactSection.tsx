@@ -1,13 +1,15 @@
 'use client';
 
 import { useState, useSyncExternalStore, FormEvent } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
+import { BRAND_LINKS } from '@/data/nimb';
 
 export interface SavedInquiry {
   referenceId: string;
   subject: string;
   name: string;
   submittedAt: string;
+  whatsappUrl?: string;
 }
 
 interface ContactSectionProps {
@@ -73,6 +75,28 @@ function persistInquiries(next: SavedInquiry[]) {
   }
 }
 
+function buildWhatsAppUrl(params: {
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+}): string {
+  const lines = [
+    'Olá Unity Boys! Vim pelo site.',
+    '',
+    `*Assunto:* ${params.subject}`,
+    `*Nome:* ${params.name}`,
+  ];
+  if (params.email) lines.push(`*E-mail:* ${params.email}`);
+  if (params.phone) lines.push(`*Telefone:* ${params.phone}`);
+  lines.push('', params.message);
+
+  return `https://wa.me/${BRAND_LINKS.whatsappNumber}?text=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+}
+
 export function ContactSection({
   subject,
   message,
@@ -83,7 +107,6 @@ export function ContactSection({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<SavedInquiry | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -106,97 +129,67 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
     setConfirmation(null);
 
-    if (name.trim().length < 2) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
       setError('Por favor, informe seu nome.');
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Por favor, informe um e-mail válido.');
       return;
     }
 
-    if (message.trim().length < 10) {
-      setError('Escreva uma mensagem curta com pelo menos 10 caracteres.');
+    if (trimmedMessage.length < 5) {
+      setError('Escreva uma mensagem curta antes de continuar para o WhatsApp.');
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, subject, message }),
-      });
+    const whatsappUrl = buildWhatsAppUrl({
+      name: trimmedName,
+      email: trimmedEmail,
+      phone: trimmedPhone,
+      subject,
+      message: trimmedMessage,
+    });
 
-      const data = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        referenceId?: string;
-        submittedAt?: string;
-      };
+    const referenceId = `UB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const saved: SavedInquiry = {
+      referenceId,
+      subject,
+      name: trimmedName,
+      submittedAt: new Date().toISOString(),
+      whatsappUrl,
+    };
 
-      if (!res.ok || !data.ok || !data.referenceId) {
-        setError(data.error || 'Não foi possível enviar sua mensagem. Tente novamente.');
-        return;
-      }
+    setConfirmation(saved);
+    persistInquiries([saved, ...recentInquiries].slice(0, 3));
 
-      const saved: SavedInquiry = {
-        referenceId: data.referenceId,
-        subject,
-        name: name.trim(),
-        submittedAt: data.submittedAt || new Date().toISOString(),
-      };
+    // Open WhatsApp directly from the user gesture using an anchor tag
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-      setConfirmation(saved);
-      const next = [saved, ...recentInquiries].slice(0, 3);
-      persistInquiries(next);
-
-      setName('');
-      setEmail('');
-      setPhone('');
-      onMessageChange('');
-      onSubjectChange(DEFAULT_SUBJECT);
-      onClearPrefill();
-    } catch {
-      setError('Erro de conexão ao enviar. Tente novamente.');
-    } finally {
-      setSubmitting(false);
-    }
+    setName('');
+    setEmail('');
+    setPhone('');
+    onMessageChange('');
+    onSubjectChange(DEFAULT_SUBJECT);
+    onClearPrefill();
   };
-
-  const channels = [
-    {
-      key: 'pedidos',
-      label: 'Pedidos & Peças',
-      title: 'Vista a Unity',
-      description: 'Dúvidas sobre disponibilidade, tamanhos e envios.',
-      presetSubject: 'Pedidos & Peças',
-      presetMessage: 'Olá Unity Boys! Quero saber mais sobre as peças disponíveis.',
-    },
-    {
-      key: 'parcerias',
-      label: 'Parcerias & Collabs',
-      title: 'Construa Com a Gente',
-      description: 'Projetos criativos, eventos e colaborações.',
-      presetSubject: 'Parcerias & Collabs',
-      presetMessage: 'Olá Unity Boys! Gostaria de conversar sobre uma parceria.',
-    },
-    {
-      key: 'comunidade',
-      label: 'Comunidade',
-      title: '@unityboys',
-      description: 'Mande sua mensagem, história ou registro com a marca.',
-      copyValue: '@unityboys',
-      presetSubject: 'Comunidade Unity Boys',
-      presetMessage: 'Olá Unity Boys! Quero fazer parte da comunidade.',
-    },
-  ];
 
   return (
     <section
@@ -209,42 +202,90 @@ export function ContactSection({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-8">
-          {channels.map((item) => (
-            <div key={item.key} className="flex flex-col gap-1.5">
-              <span className="text-[14px] uppercase tracking-[0.06em] text-[#CE0000]">
-                {item.label}
-              </span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSubjectChange(item.presetSubject);
-                    onMessageChange(item.presetMessage);
-                  }}
-                  className="text-left text-[22px] md:text-[24px] leading-tight uppercase text-black hover:text-[#A00000] transition-colors cursor-pointer"
-                >
-                  {item.title}
-                </button>
-                {item.copyValue && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.copyValue!, item.key)}
-                    aria-label={`Copiar ${item.copyValue}`}
-                    className="inline-flex items-center justify-center w-8 h-8 text-[#595959] hover:text-black transition-colors cursor-pointer"
-                  >
-                    {copiedKey === item.key ? (
-                      <Check className="w-4 h-4 text-[#CE0000]" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[14px] uppercase tracking-[0.06em] text-[#CE0000]">
+              WhatsApp Direto
+            </span>
+            <div className="flex items-center gap-3">
+              <a
+                href={`https://wa.me/${BRAND_LINKS.whatsappNumber}?text=${encodeURIComponent(
+                  BRAND_LINKS.whatsappDefaultMessage
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[22px] md:text-[24px] leading-tight tabular-nums text-black hover:text-[#A00000] transition-colors"
+              >
+                {BRAND_LINKS.whatsappDisplay}
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(BRAND_LINKS.whatsappNumber, 'whatsapp')}
+                aria-label="Copiar número do WhatsApp"
+                className="inline-flex items-center justify-center w-8 h-8 text-[#595959] hover:text-black transition-colors cursor-pointer"
+              >
+                {copiedKey === 'whatsapp' ? (
+                  <Check className="w-4 h-4 text-[#CE0000]" />
+                ) : (
+                  <Copy className="w-4 h-4" />
                 )}
-              </div>
-              <p className="text-[14px] leading-[1.45] text-[#595959]">
-                {item.description}
-              </p>
+              </button>
             </div>
-          ))}
+            <p className="text-[14px] leading-[1.45] text-[#595959]">
+              Atendimento para pedidos, tamanhos, disponibilidade e parcerias.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[14px] uppercase tracking-[0.06em] text-[#CE0000]">
+              Instagram Oficial
+            </span>
+            <div className="flex items-center gap-3">
+              <a
+                href={BRAND_LINKS.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[22px] md:text-[24px] leading-tight text-black hover:text-[#A00000] transition-colors"
+              >
+                {BRAND_LINKS.instagramHandle}
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(BRAND_LINKS.instagramHandle, 'instagram')}
+                aria-label="Copiar arroba do Instagram"
+                className="inline-flex items-center justify-center w-8 h-8 text-[#595959] hover:text-black transition-colors cursor-pointer"
+              >
+                {copiedKey === 'instagram' ? (
+                  <Check className="w-4 h-4 text-[#CE0000]" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+            <p className="text-[14px] leading-[1.45] text-[#595959]">
+              Acompanhe lançamentos, registros da comunidade e novidades.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[14px] uppercase tracking-[0.06em] text-[#CE0000]">
+              Parcerias & Collabs
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onSubjectChange('Parcerias & Collabs');
+                onMessageChange(
+                  'Olá Unity Boys! Gostaria de conversar sobre uma parceria com a marca.'
+                );
+              }}
+              className="text-left text-[22px] md:text-[24px] leading-tight uppercase text-black hover:text-[#A00000] transition-colors cursor-pointer"
+            >
+              Construa Com a Gente
+            </button>
+            <p className="text-[14px] leading-[1.45] text-[#595959]">
+              Projetos criativos, eventos e colaborações.
+            </p>
+          </div>
 
           {recentInquiries.length > 0 && (
             <div className="pt-6 border-t border-[#E5E5E5] flex flex-col gap-3">
@@ -271,7 +312,7 @@ export function ContactSection({
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="unity-headline-md text-black uppercase">
-              Mande uma Mensagem
+              Enviar direto no WhatsApp
             </h3>
             {subject !== DEFAULT_SUBJECT && (
               <button
@@ -305,11 +346,10 @@ export function ContactSection({
 
             <label className="flex flex-col gap-1.5">
               <span className="text-[14px] uppercase tracking-[0.05em] text-black">
-                E-mail
+                E-mail (opcional)
               </span>
               <input
                 type="email"
-                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="voce@exemplo.com"
@@ -325,7 +365,7 @@ export function ContactSection({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="(00) 00000-0000"
+                placeholder="(85) 90000-0000"
                 className="w-full bg-[#F7F7F7] border border-[#E5E5E5] text-black placeholder:text-[#595959] px-4 py-3.5 text-[16px] rounded-none tabular-nums focus:outline-none focus:border-black transition-colors"
               />
             </label>
@@ -350,23 +390,26 @@ export function ContactSection({
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="submit"
-                disabled={submitting}
-                className="inline-flex items-center justify-center bg-black text-white px-8 py-4 text-[15px] leading-none uppercase tracking-[0.06em] hover:bg-[#CE0000] disabled:opacity-60 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A00000]"
+                className="inline-flex items-center justify-center gap-2 bg-black text-white px-8 py-4 text-[15px] leading-none uppercase tracking-[0.06em] hover:bg-[#1E9E52] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E9E52]"
               >
-                {submitting ? 'Enviando...' : 'Enviar Mensagem'}
+                <span>Enviar no WhatsApp</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              {confirmation && (
-                <p
+              {confirmation?.whatsappUrl && (
+                <a
+                  href={confirmation.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   role="status"
-                  className="text-[15px] text-[#A00000] tabular-nums"
+                  className="inline-flex items-center gap-2 text-[14px] uppercase tracking-[0.06em] text-[#15803D] hover:text-black underline underline-offset-4 transition-colors"
                 >
-                  Mensagem recebida ({confirmation.referenceId}) — obrigado por
-                  falar com a Unity Boys.
-                </p>
+                  <span>Abrir conversa agora ({confirmation.referenceId})</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
               )}
             </div>
           </form>

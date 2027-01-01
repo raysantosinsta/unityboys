@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { BRAND_LINKS } from '@/data/nimb';
 
 const LEFT_LINKS = [
   { href: '#about', label: 'Identidade' },
@@ -23,10 +25,10 @@ export function Header() {
     <>
       <div className="w-full h-1 bg-[#CE0000]" aria-hidden="true" />
       <header className="w-full border-b border-[#E5E5E5] bg-white/95 backdrop-blur-sm sticky top-0 z-40">
-        {/* Desktop: 5-column symmetric editorial nav bar */}
+        {/* Desktop: 5-column symmetric editorial nav bar with official UB crest */}
         <nav
           aria-label="Principal"
-          className="hidden md:grid max-w-7xl mx-auto px-8 py-4 grid-cols-5 items-center gap-4"
+          className="hidden md:grid max-w-7xl mx-auto px-8 py-2.5 grid-cols-5 items-center gap-4"
         >
           <a
             href="#about"
@@ -42,9 +44,18 @@ export function Header() {
           </a>
           <a
             href="#top"
-            className="text-[22px] lg:text-[26px] leading-none font-bold uppercase tracking-[-0.03em] text-[#CE0000] whitespace-nowrap shrink-0 justify-self-center hover:opacity-85 transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A00000]"
+            aria-label="UNITY BOYS — Início"
+            className="inline-flex items-center justify-center shrink-0 justify-self-center hover:opacity-85 transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A00000]"
           >
-            UNITY BOYS
+            <Image
+              src={BRAND_LINKS.logoSrc}
+              alt="Logo UNITY BOYS"
+              width={48}
+              height={48}
+              priority
+              referrerPolicy="no-referrer"
+              className="w-12 h-12 object-contain mix-blend-multiply"
+            />
           </a>
           <a
             href="#collabs"
@@ -60,13 +71,22 @@ export function Header() {
           </a>
         </nav>
 
-        {/* Mobile: clean single-row bar with menu toggle */}
-        <div className="flex md:hidden items-center justify-between px-6 py-3.5">
+        {/* Mobile: clean single-row bar with official UB crest and menu toggle */}
+        <div className="flex md:hidden items-center justify-between px-6 py-2">
           <a
             href="#top"
-            className="text-[20px] leading-none font-bold uppercase tracking-[-0.03em] text-[#CE0000] whitespace-nowrap shrink-0"
+            aria-label="UNITY BOYS — Início"
+            className="inline-flex items-center justify-center shrink-0"
           >
-            UNITY BOYS
+            <Image
+              src={BRAND_LINKS.logoSrc}
+              alt="Logo UNITY BOYS"
+              width={44}
+              height={44}
+              priority
+              referrerPolicy="no-referrer"
+              className="w-11 h-11 object-contain mix-blend-multiply"
+            />
           </a>
           <button
             type="button"

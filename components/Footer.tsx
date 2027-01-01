@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import { BRAND_LINKS } from '@/data/nimb';
+
 const FOOTER_LINKS = [
   { href: '#top', label: 'Início' },
   { href: '#about', label: 'Identidade' },
@@ -14,9 +17,17 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <a
           href="#top"
-          className="text-[24px] leading-none font-bold uppercase tracking-[-0.03em] text-[#CE0000] whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
+          aria-label="UNITY BOYS — Voltar ao topo"
+          className="inline-flex items-center justify-center shrink-0 hover:opacity-85 transition-opacity"
         >
-          UNITY BOYS
+          <Image
+            src={BRAND_LINKS.logoSrc}
+            alt="Logo UNITY BOYS"
+            width={52}
+            height={52}
+            referrerPolicy="no-referrer"
+            className="w-[52px] h-[52px] object-contain mix-blend-multiply"
+          />
         </a>
         <nav
           aria-label="Rodapé"

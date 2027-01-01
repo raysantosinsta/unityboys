@@ -59,6 +59,17 @@ export interface CommunityPillar {
   tags: Array<{ value: string; label: string }>;
 }
 
+export const BRAND_LINKS = {
+  whatsappNumber: '5585982130180',
+  whatsappDisplay: '+55 (85) 98213-0180',
+  whatsappDefaultMessage:
+    'Olá Unity Boys! Vim pelo site e gostaria de saber mais sobre as peças.',
+  instagramUrl:
+    'https://www.instagram.com/unityboys__?gwpx=MTlnbnlmc3JlZWg0cA==',
+  instagramHandle: '@unityboys__',
+  logoSrc: '/assets/aistudio/logo_unity_crest.png',
+};
+
 export const HERO_MEDIA = {
   src: '/assets/aistudio/4_e511fca0.jpeg',
   alt: 'Modelo em estúdio claro usando camiseta branca com estampa gráfica da UNITY BOYS.',
